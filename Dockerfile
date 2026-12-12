@@ -33,5 +33,5 @@ COPY --from=build --chown=node:node /out/ ./
 RUN yarn workspaces focus --all --production && rm -rf "$(yarn cache clean)"
 COPY --from=build --chown=node:node /bundle/ ./
 # Templates for the Create page, also pinned.
-ADD --chown=node:node https://github.com/cyberbob61/backstage-templates.git#b94d42b77c75d6a72d1a05264c3216ebf820e14c templates
+ADD --chown=node:node https://github.com/cyberbob61/backstage-templates.git#be7f42587682e05ec36ce0894ff996cfa81539d8 templates
 CMD ["node", "packages/backend", "--config", "app-config.yaml", "--config", "app-config.production.yaml"]

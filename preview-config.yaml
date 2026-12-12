@@ -18,6 +18,8 @@ catalog:
     - type: file
       target: ./templates/infrastructure/catalog/*/*.yaml
     - type: file
+      target: ./templates/examples/resources.yaml
+    - type: file
       target: ./examples/org.yaml
       rules:
         - allow: [User, Group]

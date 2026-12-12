@@ -48,7 +48,7 @@ Drag the line between two headings to change the column width. Point at a table 
 
 Template cards with your last run, a list of runs with Run again, a panel that says what a template will do, and a compact reference of actions and extensions. The module is [create-page](https://github.com/cyberbob61/backstage-modules/tree/main/plugins/create-page).
 
-The templates come from [backstage-templates](https://github.com/cyberbob61/backstage-templates): a new service, a Kubernetes namespace, an application, a preview environment, an S3 bucket, a PostgreSQL database, an SQS queue and a removal. Here they only show the files they make. Its README explains how to connect a real infrastructure repository.
+The templates come from [backstage-templates](https://github.com/cyberbob61/backstage-templates): services, Kubernetes namespaces, applications and jobs, AWS storage, databases, queues and access to them. Here they only show the files they make. Its README explains how to connect a real infrastructure repository.
 
 ## Modules
 
