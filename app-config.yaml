@@ -15,21 +15,10 @@ app:
         config:
           path: /
 
-    - page:catalog-graph:
-        config:
-          # The graph needs starting points. Replace with your own domains.
-          rootEntityRefs: ['domain:default/commerce', 'domain:default/core']
-          maxDepth: 2
-          showFilters: false
-          selectedRelations: [partOf, hasPart, dependsOn, dependencyOf]
-
     # Entity page: our cards first, the plain tables they replace are off.
     - entity-card:catalog/readiness
     - entity-card:catalog/relations
-    - entity-card:catalog-graph/relations:
-        config:
-          title: Graph
-          height: 360
+    - entity-card:catalog-graph/relations
     - entity-card:catalog/about: false
     - entity-card:catalog/has-components: false
     - entity-card:catalog/has-resources: false

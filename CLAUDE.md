@@ -31,9 +31,13 @@ The portal should look like a modern commercial product, not like stock Backstag
 Backstage renders pages with two UI systems, so colors live in two places and must match:
 `theme/tokens.css` (our `--px-*` variables, mapped to `--bui-*` for Backstage UI) and `theme/themes.tsx` (Material UI).
 
+## Dependency graph
+
+It lives in https://github.com/cyberbob61/backstage-modules, with its own CLAUDE.md. Change it there, push, then update the commit in the `ADD` line of `Dockerfile`. The app finds it through the dependency in `packages/app/package.json`. Its colors come from the `--dg-*` block in `theme/tokens.css`.
+
 ## Making another design
 
-1. Change the palette in `tokens.css` and `themes.tsx`, then font, radius and sidebar width. Check the stock pages too: `/create`, `/settings`, `/catalog-graph`.
+1. Change the palette in `tokens.css` and `themes.tsx`, then font, radius and sidebar width. Check the stock pages too: `/create`, `/settings`, `/docs`.
 2. Change the layout in `Shell.tsx`, `HomePage.tsx` and `CatalogPage.tsx`. Shared pieces are in `components/ui.tsx`, styles in `theme/portal.css`.
 3. Keep `lib/` as it is: data loading and scoring do not depend on the look.
 4. Run `sh dev-sync.sh`, then look at every page in the browser in light, dark and narrow modes. Passing types does not mean it looks right.
@@ -44,7 +48,6 @@ Backstage renders pages with two UI systems, so colors live in two places and mu
 - Do not disable `theme:app/light` and `theme:app/dark` in the config. Our themes reuse these ids, so the app fails with "App has no themes" and a blank page.
 - Pages show a second header unless the override passes `noHeader: true`. The entity page needs this as well.
 - One entity of a disallowed kind makes the catalog reject the whole YAML file. Allowed kinds are in `catalog.rules` (`Domain` was added there).
-- The dependency graph is empty without `rootEntityRefs` in `app-config.yaml`.
 - The backend reads config changes only after a restart. `dev-sync.sh` restarts it.
 - `backstage.json` of a generated app says 1.57.0, but the installed packages match the 1.57.4 release manifest.
 - With the official Helm chart, do not pass `app-config.production.yaml`: its string `backend.listen` clashes with the port variable set by the chart.

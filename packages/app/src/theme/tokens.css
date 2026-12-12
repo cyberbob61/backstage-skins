@@ -75,3 +75,21 @@ body[data-theme-mode='light'], body[data-theme-mode='dark'] {
   font-family: var(--px-font);
   -webkit-font-smoothing: antialiased;
 }
+
+/* Colors for the dependency-graph module */
+body {
+  --dg-surface: var(--px-surface);
+  --dg-muted: var(--px-surface-2);
+  --dg-hover: var(--px-hover);
+  --dg-border: var(--px-border);
+  --dg-text: var(--px-text);
+  --dg-text-2: var(--px-text-2);
+  --dg-text-3: var(--px-text-3);
+  --dg-accent: var(--px-accent);
+  --dg-blue: var(--px-blue); --dg-blue-soft: var(--px-blue-soft);
+  --dg-teal: var(--px-teal); --dg-teal-soft: var(--px-teal-soft);
+  --dg-violet: var(--px-violet); --dg-violet-soft: var(--px-violet-soft);
+  --dg-amber: var(--px-amber); --dg-amber-soft: var(--px-amber-soft);
+  --dg-green: var(--px-green); --dg-green-soft: var(--px-green-soft);
+  --dg-red: var(--px-red); --dg-red-soft: var(--px-red-soft);
+}

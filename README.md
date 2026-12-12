@@ -8,6 +8,16 @@ A custom interface for [Backstage](https://backstage.io) 1.57.4: its own navigat
 |---|---|---|
 | ![Dark](docs/overview-dark.png) | ![Catalog](docs/catalog.png) | ![Component](docs/component.png) |
 
+## Dependency graph
+
+[![Dependency graph](https://raw.githubusercontent.com/cyberbob61/backstage-modules/main/plugins/dependency-graph/docs/graph.png)](https://github.com/cyberbob61/backstage-modules/tree/main/plugins/dependency-graph)
+
+The graph is a separate module from [backstage-modules](https://github.com/cyberbob61/backstage-modules) and works in any Backstage. The image build downloads it.
+
+Nodes are connected by springs: drag one and the rest follow. You can also drag a whole system. A node stays where you drop it, and your browser remembers the layout. Double-click releases it.
+
+An arrow points to what is needed. Select a node to see everything that breaks if it fails and everything it needs to work.
+
 ## Run it
 
 You only need Docker. The first build takes several minutes and wants about 4 GB of free memory.
@@ -57,7 +67,7 @@ This starts the UI on http://localhost:3000. Run it again after editing.
 
 ## Not redesigned yet
 
-Create, Docs, Settings, Search and the dependency graph use the new colors and font but keep the standard Backstage layout.
+Create, Docs, Settings and Search use the new colors and font but keep the standard Backstage layout.
 
 ## License
 
