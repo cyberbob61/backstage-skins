@@ -1,0 +1,113 @@
+/* Crystal desktop: the Crystal look plus a desktop, a window and a taskbar. Page styles come from retro.css and crystal/skin.css. */
+.dk { position: fixed; inset: 0; overflow: hidden; font: 13px var(--px-font); --dk-bar: 44px; }
+/* :where keeps these weak and away from the page inside the window. */
+:where(.dk-title, .dk-address, .dk-pane, .dk-icons, .dk-taskbar) :is(a, button) { color: inherit; font: inherit; text-decoration: none; }
+.dk :is(a, button, summary):focus-visible { outline: 2px solid var(--px-accent); outline-offset: 1px; }
+.dk-wall { position: absolute; inset: 0; width: 100%; height: 100%; }
+.dk-area { position: absolute; inset: 0 0 var(--dk-bar); pointer-events: none; }
+
+/* Window */
+.dk-window { pointer-events: auto; position: absolute; left: 108px; top: 18px; right: 22px; height: calc(100% - 36px); box-sizing: border-box; display: flex; flex-direction: column; overflow: hidden; }
+.dk-window[style*='width'] { right: auto; }
+.dk-window[hidden] { display: none; }
+.dk-window.is-max { inset: 0 !important; width: auto; height: auto; border-radius: 0 !important; }
+.dk-title { flex: none; display: flex; align-items: center; gap: 2px; user-select: none; touch-action: none; }
+.dk-title > span { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dk-title button { display: inline-grid; place-items: center; flex: none; padding: 0; cursor: pointer; }
+.dk-address { flex: none; display: flex; align-items: center; gap: 4px; padding: 4px 8px; }
+.dk-address button { display: inline-grid; place-items: center; flex: none; width: 28px; height: 28px; padding: 0; border-radius: 50%; cursor: pointer; }
+.dk-address nav { flex: 1; min-width: 0; display: flex; align-items: center; height: 24px; padding: 0 8px; overflow: hidden; background: var(--px-surface); border: 1px solid var(--px-border-strong); color: var(--px-text); white-space: nowrap; }
+.dk-address nav span { display: inline-flex; align-items: center; }
+.dk-address nav a:hover { text-decoration: underline; }
+.dk-body { flex: 1; min-height: 0; display: flex; background: var(--px-bg); }
+.dk-pane { flex: none; width: 190px; box-sizing: border-box; overflow-y: auto; }
+.dk-pane summary { cursor: pointer; user-select: none; }
+.dk-pane-link { display: flex; align-items: center; gap: 8px; }
+.dk .px-content { flex: 1; min-width: 0; margin: 0; overflow: auto; position: relative; font-size: 13px; }
+.dk-grip { position: absolute; right: 0; bottom: 0; width: 18px; height: 18px; cursor: nwse-resize; touch-action: none; background: linear-gradient(135deg, transparent 55%, var(--px-border-strong) 55% 62%, transparent 62% 72%, var(--px-border-strong) 72% 79%, transparent 79%); }
+
+/* Pages inside the window */
+.dk .px-crumbs { display: none; }
+.dk .px-grid { grid-template-columns: minmax(0, 1fr) 300px; gap: 14px; }
+.dk .px-col { gap: 14px; }
+.dk .dg-page { height: 100%; padding: 14px 18px; }
+.dk .dg-frame { grid-template-columns: minmax(0, 1fr) 240px; }
+
+/* Icons */
+.dk-icon { display: inline-grid; place-items: center; flex: none; width: 1.5em; height: 1.5em; box-sizing: border-box; border-radius: 22%; color: #fff; font-style: normal; border: 1px solid rgb(0 0 0 / 25%); }
+.dk-icon svg { width: 1.05em; height: 1.05em; font-size: 1em; }
+.dk-icon { background: linear-gradient(rgb(255 255 255 / 45%), rgb(255 255 255 / 8%) 50%, rgb(0 0 0 / 12%) 50%, transparent) var(--tone, #17899b); }
+.dk-icons { position: absolute; left: 8px; top: 14px; bottom: var(--dk-bar); display: flex; flex-direction: column; gap: 6px; overflow: hidden; }
+.dk .dk-shortcut { display: flex; flex-direction: column; align-items: center; gap: 4px; width: 84px; padding: 5px 2px; box-sizing: border-box; border: 1px solid transparent; border-radius: 3px; color: #fff; font-size: 12px; line-height: 1.2; text-align: center; text-shadow: 0 1px 2px #000, 0 0 3px rgb(0 0 0 / 60%); }
+.dk-shortcut .dk-icon { font-size: 27px; }
+.dk .dk-shortcut:hover { background: rgb(255 255 255 / 20%); border-color: rgb(255 255 255 / 35%); }
+
+/* Taskbar and menu */
+.dk-taskbar { position: absolute; inset: auto 0 0; z-index: 30; height: var(--dk-bar); box-sizing: border-box; display: flex; align-items: stretch; color: #fff; }
+.dk-taskbar > div { display: flex; align-items: center; }
+.dk-start { display: inline-flex; align-items: center; gap: 7px; border: 0; cursor: pointer; }
+.dk-tasks { flex: 1; min-width: 0; gap: 3px; padding: 0 8px; }
+.dk-tray { gap: 4px; padding: 0 12px; }
+.dk-tray .px-search { display: inline-grid; place-items: center; width: 30px; height: 30px; padding: 0; border: 0; border-radius: 4px; background: none; cursor: pointer; }
+.dk-tray .px-search .px-nav-text { display: none; }
+.dk-tray :is(.px-search, .sk-picker):hover { background: rgb(255 255 255 / 20%); }
+.dk-tray time { padding-left: 6px; font-size: 12px; font-variant-numeric: tabular-nums; }
+.dk-menu { position: absolute; left: 0; bottom: var(--dk-bar); width: 400px; max-width: 100vw; box-sizing: border-box; overflow: hidden; color: var(--px-text); }
+.dk-menu > header { display: flex; align-items: center; gap: 10px; padding: 10px 12px; font-size: 15px; }
+.dk-menu > header .px-avatar { width: 34px; height: 34px; border-radius: 5px; font-size: 12px; }
+.dk-menu > div { display: grid; grid-template-columns: 1fr 1fr; }
+.dk-menu > div > div { padding: 8px; }
+.dk .dk-menu-link { display: flex; align-items: center; gap: 10px; padding: 6px 8px; border-radius: 3px; }
+.dk-menu-link .dk-icon { font-size: 18px; }
+
+
+
+@media (max-width: 1200px) {
+  .dk .px-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 900px) {
+  .dk-pane, .dk-grip { display: none; }
+  .dk .px-content { overflow: auto; }
+  .dk .dg-frame { grid-template-columns: minmax(0, 1fr); }
+  .dk .dg-page { height: auto; }
+  .dk-tasks { overflow: hidden; }
+}
+
+/* Glass */
+.dk .dk-window { padding: 0 7px 7px; border: 1px solid #1d3d5e; border-radius: 7px; background: rgb(184 212 238 / 62%); backdrop-filter: blur(12px); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 70%), 0 5px 24px rgb(0 0 0 / 45%); }
+.dk .dk-window.is-max { padding: 0; }
+.dk .dk-title { height: 28px; padding-left: 4px; color: #0c1a2a; text-shadow: 0 0 6px #fff, 0 0 10px #fff; }
+.dk .dk-title button { align-self: flex-start; width: 28px; height: 19px; margin-left: -1px; border: 1px solid #6f8ba6; border-top: 0; color: #22384f; background: linear-gradient(rgb(255 255 255 / 75%), rgb(255 255 255 / 35%) 48%, rgb(150 180 208 / 45%) 50%, rgb(255 255 255 / 35%)); }
+.dk .dk-title button:nth-of-type(1) { border-radius: 0 0 0 4px; }
+.dk .dk-title button:hover { background: linear-gradient(#fff, #b9e0ff); }
+.dk .dk-title .dk-close { width: 44px; border-radius: 0 0 4px 0; border-color: #6b1d13; color: #fff; background: linear-gradient(#e9b0a2, #cf6a55 48%, #b5311a 50%, #d9684a); }
+.dk .dk-title .dk-close:hover { background: linear-gradient(#f7c5b8, #ea7a60 48%, #d9320f 50%, #ff8a5a); }
+.dk .dk-address { padding: 1px 4px 6px; }
+.dk .dk-address button { border: 1px solid #1d4f85; color: #fff; background: linear-gradient(#bcd9f5, #4c8ac9 48%, #1f5fa6 50%, #5fb0ea); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 55%); }
+.dk .dk-address nav { border-color: #8299b1; }
+.dk .dk-body { border: 1px solid #7f96ad; }
+.dk .dk-pane { padding: 10px 0; background: #f5f9fe; border-right: 1px solid #d6e3f1; }
+.dk .dk-pane details { margin-bottom: 10px; }
+.dk .dk-pane summary { padding: 3px 12px; color: #1e395b; }
+.dk .dk-pane-link { margin: 0 6px; padding: 4px 8px 4px 16px; border: 1px solid transparent; border-radius: 3px; }
+.dk .dk-pane-link:hover { border-color: #b8d6fb; background: linear-gradient(#fafcfe, #ebf3fd); }
+.dk .dk-pane-link.is-active { border-color: #7da2ce; background: linear-gradient(#dcebfc, #c1dbfc); }
+.dk .dk-taskbar { background: linear-gradient(rgb(160 195 225 / 80%), rgb(58 98 138 / 82%) 10%, rgb(30 62 98 / 85%)); backdrop-filter: blur(10px); border-top: 1px solid rgb(255 255 255 / 55%); box-shadow: 0 -1px 0 rgb(0 0 0 / 50%); }
+.dk .dk-start { justify-content: center; width: 40px; height: 40px; margin: 0 4px 0 8px; padding: 0; border: 1px solid #0b2542; border-radius: 50%; color: #fff; background: radial-gradient(circle at 50% 110%, #7fe0ff, transparent 62%), linear-gradient(#a9cdec, #2f6aa6 50%, #113d6e 51%, #2472b4); box-shadow: 0 0 0 1px rgb(255 255 255 / 45%); }
+.dk .dk-start:is(:hover, [aria-expanded='true']) { box-shadow: 0 0 0 1px #fff, 0 0 12px #9fe3ff; }
+.dk .dk-pin { display: grid; place-items: center; width: 52px; height: 38px; border: 1px solid transparent; border-radius: 3px; }
+.dk .dk-pin .dk-icon { font-size: 18px; }
+.dk .dk-pin:hover { border-color: rgb(255 255 255 / 45%); background: linear-gradient(rgb(255 255 255 / 45%), rgb(255 255 255 / 12%)); }
+.dk .dk-pin.is-active { border-color: rgb(0 0 0 / 55%); background: linear-gradient(rgb(255 255 255 / 60%), rgb(255 255 255 / 22%)); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 60%); }
+.dk .dk-taskbar > .dk-tray { padding-right: 0; }
+.dk .dk-peek { align-self: stretch; width: 15px; margin-left: 10px; padding: 0; border: 0; border-left: 1px solid rgb(0 0 0 / 50%); background: linear-gradient(rgb(255 255 255 / 40%), rgb(255 255 255 / 8%)); cursor: pointer; }
+.dk .dk-peek:hover { background: rgb(255 255 255 / 50%); }
+.dk .dk-menu { left: 2px; padding: 6px; border: 1px solid #0d2c4d; border-radius: 7px 7px 0 0; background: rgb(58 98 138 / 88%); backdrop-filter: blur(12px); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 45%); }
+.dk .dk-menu > header { padding: 6px 8px 10px; color: #fff; }
+.dk .dk-menu > div > div:first-child { background: #fff; border-radius: 4px; }
+.dk .dk-menu > div > div:last-child { color: #fff; }
+.dk .dk-menu > div > div:first-child .dk-menu-link:hover { background: linear-gradient(#f0f7ff, #cfe3fb); }
+.dk .dk-menu > div > div:last-child .dk-menu-link:hover { background: rgb(255 255 255 / 22%); }
+.dk .is-max .dk-title { padding-left: 10px; }
+.dk .dk-tray .sk-picker { color: #fff; }
+.dk .dk-tray .sk-picker:hover { background: rgb(255 255 255 / 20%); }

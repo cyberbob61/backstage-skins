@@ -1,0 +1,21 @@
+/* Crystal: 2009. Light menu, pale blue glass at the top and bottom. */
+.sk-crystal .px-sidebar { background: #f5f9fe; border-right-color: #a9bfd6; }
+.sk-crystal .px-brand { font-weight: 600; color: #0c1a2a; background: linear-gradient(#e3effb, #c3dbf2 48%, #a9cbea 50%, #c6def4); border-bottom: 1px solid #8fabc8; text-shadow: 0 1px 0 rgb(255 255 255 / 70%); }
+.sk-crystal .sk-group summary { color: #1e395b; }
+.sk-crystal .px-sidebar .px-nav-item { color: var(--px-text); }
+.sk-crystal .px-sidebar .px-nav-item:hover { border-color: #b8d6fb; background: linear-gradient(#fafcfe, #ebf3fd); }
+.sk-crystal .px-sidebar .px-nav-item.is-active { border-color: #7da2ce; background: linear-gradient(#dcebfc, #c1dbfc); font-weight: 400; }
+.sk-crystal .px-nav-bottom { border-top-color: #a9bfd6; background: linear-gradient(#e3effb, #cfe2f5); }
+.sk-crystal .sk-picker { color: #22384f; }
+.sk-crystal .sk-picker:hover { background: rgb(255 255 255 / 70%); }
+
+.sk-crystal .px-panel > header { border-bottom: 1px solid #e3ebf4; }
+.sk-crystal .px-panel h2 { font-weight: 400; font-size: 15px; color: #1a4b86; }
+.sk-crystal .px-table th { padding: 6px 14px; border-right: 1px solid #e6edf5; border-bottom: 1px solid #d5dfe9; color: #3f5a7d; font-weight: 400; }
+.sk-crystal .px-table td { border-top: 0; }
+.sk-crystal .px-table tbody tr:hover { background: linear-gradient(#fafcfe, #dfedfd); }
+.sk-crystal .px-actions .px-btn { border-color: #8597a9; background: linear-gradient(#f6f6f6, #ededed 48%, #dfdfdf 50%, #d3d3d3); }
+.sk-crystal .px-actions .px-btn:hover { border-color: #3c7fb1; background: linear-gradient(#eaf6fd, #d9f0fc 48%, #bee6fd 50%, #a7d9f5); }
+.sk-crystal .px-actions .px-btn-solid { border-color: #2c628b; background: linear-gradient(#d9eefb, #bfe1f7 48%, #9bd0f2 50%, #86c3ec); color: #0c2c4a; }
+.sk-crystal .px-score-track, .sk-crystal .px-bar { height: 11px; border: 1px solid #b6bec6; background: linear-gradient(#fafafa, #e2e2e2 50%, #d4d4d4 50%, #e8e8e8); }
+.sk-crystal :is(.px-score-track, .px-bar) > span { border-radius: 2px; background-image: linear-gradient(rgb(255 255 255 / 65%), rgb(255 255 255 / 25%) 50%, transparent 50%, rgb(255 255 255 / 28%)); }

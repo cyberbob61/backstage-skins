@@ -7,6 +7,8 @@ import {
 } from '@backstage/theme';
 import LightIcon from '@material-ui/icons/WbSunny';
 import DarkIcon from '@material-ui/icons/Brightness2';
+import SkinIcon from '@material-ui/icons/Palette';
+import { Skin, skinCss, skins } from '../skins';
 
 const colors = {
   light: {
@@ -23,8 +25,16 @@ const colors = {
 
 const pages = ['home', 'documentation', 'tool', 'service', 'website', 'library', 'other', 'app', 'apis', 'card'];
 
-const createTheme = (mode: 'light' | 'dark') => {
-  const c = colors[mode];
+const createTheme = (mode: 'light' | 'dark', skin?: Skin) => {
+  const s = skin?.colors;
+  const c = s
+    ? {
+        bg: s.bg, surface: s.surface, hover: s['surface-2'], border: s.border, text: s.text, text2: s['text-2'],
+        accent: s.accent, solid: s.solid, solidText: s['solid-text'], solidHover: s['solid-hover'],
+      }
+    : colors[mode];
+  const radius = skin?.radius ?? 10;
+  const control = Math.min(radius, 8);
   const flatPage = genPageTheme({
     colors: [c.bg, c.bg],
     shape: 'none',
@@ -32,7 +42,7 @@ const createTheme = (mode: 'light' | 'dark') => {
   });
   const card = { boxShadow: 'none', border: `1px solid ${c.border}` };
   return createUnifiedTheme({
-    fontFamily: "'Inter Variable', system-ui, sans-serif",
+    fontFamily: skin?.font ?? "'Inter Variable', system-ui, sans-serif",
     defaultPageTheme: 'home',
     pageTheme: Object.fromEntries(pages.map(id => [id, flatPage])),
     palette: {
@@ -53,14 +63,14 @@ const createTheme = (mode: 'light' | 'dark') => {
       MuiPaper: {
         styleOverrides: {
           root: { backgroundImage: 'none' },
-          rounded: { borderRadius: 10 },
+          rounded: { borderRadius: radius },
           elevation1: card,
           elevation2: card,
         },
       },
       MuiButton: {
         styleOverrides: {
-          root: { textTransform: 'none', borderRadius: 8, boxShadow: 'none' },
+          root: { textTransform: 'none', borderRadius: control, boxShadow: 'none' },
           containedPrimary: {
             backgroundColor: c.solid,
             color: c.solidText,
@@ -70,11 +80,11 @@ const createTheme = (mode: 'light' | 'dark') => {
         },
       },
       MuiChip: {
-        styleOverrides: { root: { borderRadius: 6, backgroundColor: c.hover, color: c.text2 } },
+        styleOverrides: { root: { borderRadius: Math.min(radius, 6), backgroundColor: c.hover, color: c.text2 } },
       },
       MuiCardHeader: { styleOverrides: { title: { fontSize: 14.5, fontWeight: 620 } } },
       MuiTab: { styleOverrides: { root: { textTransform: 'none', letterSpacing: 0 } } },
-      MuiOutlinedInput: { styleOverrides: { root: { borderRadius: 8 } } },
+      MuiOutlinedInput: { styleOverrides: { root: { borderRadius: control } } },
       BackstageHeader: {
         styleOverrides: {
           header: { boxShadow: 'none', backgroundImage: 'none', backgroundColor: c.bg },
@@ -101,7 +111,7 @@ const light = createTheme('light');
 const dark = createTheme('dark');
 
 // Same names as the built-in themes, so these replace them.
-export const lightTheme = ThemeBlueprint.make({
+const lightTheme = ThemeBlueprint.make({
   name: 'light',
   params: {
     theme: {
@@ -110,13 +120,13 @@ export const lightTheme = ThemeBlueprint.make({
       variant: 'light',
       icon: <LightIcon />,
       Provider: ({ children }) => (
-        <UnifiedThemeProvider theme={light} themeName="portal">{children}</UnifiedThemeProvider>
+        <UnifiedThemeProvider theme={light} themeName="default">{children}</UnifiedThemeProvider>
       ),
     },
   },
 });
 
-export const darkTheme = ThemeBlueprint.make({
+const darkTheme = ThemeBlueprint.make({
   name: 'dark',
   params: {
     theme: {
@@ -125,8 +135,32 @@ export const darkTheme = ThemeBlueprint.make({
       variant: 'dark',
       icon: <DarkIcon />,
       Provider: ({ children }) => (
-        <UnifiedThemeProvider theme={dark} themeName="portal">{children}</UnifiedThemeProvider>
+        <UnifiedThemeProvider theme={dark} themeName="default">{children}</UnifiedThemeProvider>
       ),
     },
   },
 });
+
+const skinThemes = skins.map(skin => {
+  const theme = createTheme(skin.variant, skin);
+  return ThemeBlueprint.make({
+    name: skin.id,
+    params: {
+      theme: {
+        id: skin.id,
+        title: skin.title,
+        variant: skin.variant,
+        icon: <SkinIcon />,
+        Provider: ({ children }) => (
+          <UnifiedThemeProvider theme={theme} themeName={skin.id}>
+            <style>{skinCss(skin)}</style>
+            {children}
+          </UnifiedThemeProvider>
+        ),
+      },
+    },
+  });
+});
+
+// The default pair goes first: "same as system" picks the first light or dark theme.
+export const themes = [lightTheme, darkTheme, ...skinThemes];

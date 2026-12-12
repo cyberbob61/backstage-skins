@@ -1,34 +1,17 @@
 import { Link } from 'react-router-dom';
 import { Progress, ResponseErrorPanel } from '@backstage/core-components';
 import { RiAddLine, RiArrowRightLine, RiCodeSSlashLine, RiGitRepositoryLine, RiNodeTree } from '@remixicon/react';
-import { entityPath, entityTitle, specOf, useCatalog } from '../../lib/hooks';
-import { average, getChecks, getLevel, getScore, ownerOf, tierOf } from '../../lib/scorecard';
+import { entityPath, entityTitle, specOf } from '../../lib/hooks';
+import { useOverview } from '../../lib/overview';
+import { average, getLevel, tierOf } from '../../lib/scorecard';
 import { EntityIcon, Owner, Panel, Pill, Ring, Score } from '../../components/ui';
 
 const levels = [['Gold', 'green'], ['Silver', 'blue'], ['Bronze', 'amber'], ['Basic', 'red']] as const;
 
 export const HomePage = () => {
-  const { entities, loading, error } = useCatalog();
+  const { loading, error, ofKind, scored, avg, attention, teams, kpis } = useOverview();
   if (loading) return <Progress />;
   if (error) return <div className="px-page"><ResponseErrorPanel error={error} /></div>;
-
-  const ofKind = (kind: string) => entities.filter(e => e.kind === kind);
-  const scored = ofKind('Component')
-    .map(e => ({ e, score: getScore(e), missing: getChecks(e).filter(c => !c.passed) }))
-    .sort((a, b) => a.score - b.score || entityTitle(a.e).localeCompare(entityTitle(b.e)));
-  const avg = average(scored.map(s => s.score));
-  const attention = scored.filter(s => s.missing.length > 0).slice(0, 6);
-  const teams = ofKind('Group')
-    .map(g => ({ g, owned: scored.filter(s => ownerOf(s.e) === g.metadata.name) }))
-    .filter(t => t.owned.length > 0)
-    .sort((a, b) => b.owned.length - a.owned.length);
-
-  const kpis = [
-    { label: 'Components', value: scored.length, to: '/catalog?kind=Component' },
-    { label: 'APIs', value: ofKind('API').length, to: '/catalog?kind=API' },
-    { label: 'Resources', value: ofKind('Resource').length, to: '/catalog?kind=Resource' },
-    { label: 'Tier 1 components', value: scored.filter(s => tierOf(s.e) === '1').length, to: '/catalog?kind=Component&tier=1' },
-  ];
 
   return (
     <main className="px-page">
@@ -75,7 +58,7 @@ export const HomePage = () => {
 
           <Panel title="Systems" action={<Link to="/catalog-graph" className="px-more">Graph<RiArrowRightLine size={14} /></Link>}>
             <div className="px-cards">
-              {ofKind('System').sort((a, b) => entityTitle(a).localeCompare(entityTitle(b))).map(s => {
+              {ofKind('System').map(s => {
                 const parts = scored.filter(c => specOf(c.e, 'system') === s.metadata.name);
                 return (
                   <Link key={s.metadata.name} to={entityPath(s)} className="px-card">

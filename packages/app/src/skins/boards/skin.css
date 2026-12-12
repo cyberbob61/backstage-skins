@@ -1,0 +1,62 @@
+/* Boards: dense dark dashboard made of panels. */
+.sk-boards .px-sidebar { background: var(--px-surface); padding-top: 10px; }
+.sk-boards .px-brand { padding-bottom: 12px; }
+.sk-boards .px-brand rect { fill: #e8702a; }
+.sk-boards .px-brand path { stroke: #fff; }
+.sk-boards .px-sidebar .px-search { border-radius: 3px; background: var(--px-bg); }
+.sk-boards .px-sidebar .px-nav-item { position: relative; border-radius: 3px; }
+.sk-boards .px-sidebar .px-nav-item.is-active::before { content: ''; position: absolute; left: 0; top: 6px; bottom: 6px; width: 3px; border-radius: 2px; background: #e8702a; }
+.sk-boards .px-nav-item.is-active .px-nav-icon { color: inherit; }
+.sk-topbar { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 20px; background: var(--px-surface); border-bottom: 1px solid var(--px-border); font-size: 13.5px; color: var(--px-text-3); }
+.sk-topbar a { color: var(--px-text-2); text-decoration: none; }
+.sk-topbar a:hover { color: var(--px-text); }
+.sk-topbar [aria-current] { color: var(--px-text); font-weight: 550; }
+.sk-boards .px-crumbs { display: none; }
+.sk-boards .px-page, .sk-boards .px-entity { max-width: none; padding: 16px 20px 32px; }
+.sk-boards .px-entity { padding-bottom: 0; }
+.sk-boards .px-entity + .bui-Container { max-width: none; padding-left: 20px; padding-right: 20px; }
+.sk-boards .px-title { margin-bottom: 14px; }
+.sk-boards .px-title h1, .sk-boards .px-entity h1 { font-size: 20px; }
+.sk-boards :is(.px-tile, .px-pill, .px-card) { border-radius: 3px; }
+.sk-boards .px-actions .px-btn, .sk-boards .px-select, .sk-boards .px-input, .sk-boards .px-toggle { border-radius: 2px; }
+.sk-boards .px-panel > header { padding: 9px 12px; }
+.sk-boards .px-panel h2 { font-size: 13.5px; font-weight: 550; }
+.sk-boards .px-row, .sk-boards .px-check { padding-left: 12px; padding-right: 12px; }
+.sk-boards .px-table td { padding-top: 6px; padding-bottom: 6px; }
+.sk-boards .px-table th { color: var(--px-accent); }
+.sk-boards .px-score-track, .sk-boards .px-bar { height: 9px; border-radius: 1px; background: var(--px-surface-2); }
+.sk-boards .px-score-track > span { border-radius: 1px; }
+.sk-boards .dg-page { height: calc(100vh - 44px); padding: 16px 20px; }
+.sk-boards :is(.dg-frame, .dg-card) { border-radius: 3px; }
+
+.bd-vars { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; font-size: 13px; }
+.bd-vars label { display: inline-flex; align-items: center; background: var(--px-surface-2); border: 1px solid var(--px-border-strong); border-radius: 2px; padding-left: 10px; color: var(--px-accent); }
+.bd-vars select { height: 30px; margin-left: 10px; padding: 0 8px; border: 0; background: var(--px-bg); cursor: pointer; }
+.bd-vars option { background: var(--px-surface); color: var(--px-text); }
+.px-page .bd-vars a { padding: 6px 12px; background: var(--px-surface-2); border-radius: 2px; }
+.px-page .bd-vars a:hover { background: var(--px-border-strong); }
+.bd-grid { display: grid; gap: 8px; grid-template-columns: 1.35fr repeat(4, 1fr); grid-template-areas: 'gauge a b c d' 'gauge checks checks systems systems' 'heat heat heat heat heat'; }
+.bd-box { min-width: 0; display: flex; flex-direction: column; background: var(--px-surface); border: 1px solid var(--px-border); border-radius: 3px; }
+.bd-box h2 { margin: 0; padding: 8px 12px 0; font-size: 13px; font-weight: 550; }
+.bd-box > div { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 8px 12px 12px; overflow-x: auto; }
+.bd-stat { flex: 1; display: grid; place-items: center; min-height: 92px; margin: 0 -4px -4px; border-radius: 2px; font-size: 44px; font-weight: 600; letter-spacing: -0.02em; }
+.bd-gauge { width: 100%; max-width: 320px; margin: 0 auto; }
+.bd-gauge path { fill: none; }
+.bd-gauge text { font: 650 32px var(--px-font); }
+.bd-bars { display: grid; gap: 7px; font-size: 13px; }
+.bd-bars > div { display: grid; grid-template-columns: 112px 1fr 42px; align-items: center; gap: 10px; }
+.bd-bars b { text-align: right; font-weight: 600; }
+.bd-bars > div > i { height: 15px; background: var(--px-surface-2); }
+.bd-bars i i { display: block; height: 100%; background: currentColor; }
+.bd-heat { width: 100%; border-collapse: collapse; font-size: 13px; }
+.bd-heat th { padding: 4px 6px; font-weight: 500; font-size: 12px; color: var(--px-accent); white-space: nowrap; }
+.bd-heat th:first-child { text-align: left; padding-left: 0; }
+.bd-heat td { padding: 2px; text-align: center; border-top: 1px solid var(--px-border); }
+.bd-heat td:first-child { width: 190px; padding: 4px 0; text-align: left; white-space: nowrap; }
+.bd-heat i { display: block; height: 18px; border-radius: 1px; background: var(--px-green); opacity: 0.8; }
+.bd-heat i.is-bad { background: var(--px-red); }
+.bd-heat td:last-child { width: 60px; font-weight: 600; }
+@media (max-width: 1080px) {
+  .bd-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-areas: 'gauge gauge' 'a b' 'c d' 'checks checks' 'systems systems' 'heat heat'; }
+}
+.sk-boards.px-shell .px-toolbar .px-select, .sk-boards .dg :is(.dg-select, .dg-input) { border-radius: 2px; }

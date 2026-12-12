@@ -22,7 +22,7 @@ The portal should look like a modern commercial product, not like stock Backstag
 | Page frame | `app/layout`, replaced by an extension with the same id | `modules/shell/Shell.tsx` |
 | Menu | `NavContentBlueprint` | `modules/shell/Shell.tsx` |
 | Sign-in | `SignInPageBlueprint` | `modules/shell/Shell.tsx` |
-| Themes | `ThemeBlueprint` named `light` and `dark` | `theme/themes.tsx` |
+| Themes | `ThemeBlueprint`: `light`, `dark` and one per skin | `theme/themes.tsx` |
 | Home | `HomePageLayoutBlueprint` | `modules/home` |
 | Catalog, APIs | `plugin.getExtension('page:...').override()` | `modules/catalog/index.tsx` |
 | Entity header | `EntityHeaderLayoutBlueprint` | `modules/catalog/EntityHeader.tsx` |
@@ -35,16 +35,33 @@ Backstage renders pages with two UI systems, so colors live in two places and mu
 
 It lives in https://github.com/cyberbob61/backstage-modules, with its own CLAUDE.md. Change it there, push, then update the commit in the `ADD` line of `Dockerfile`. The app finds it through the dependency in `packages/app/package.json`. Its colors come from the `--dg-*` block in `theme/tokens.css`.
 
+## Skins
+
+The rules above describe the default light and dark look. Each extra skin is a Backstage theme that may also change the page frame.
+
+- `skins/index.ts` lists them: id, title, frame, font, radius, colors. Both the `--px-*` variables and Material UI read the colors from there.
+- `frame` picks the layout: `boards` (sidebar, top bar, own home), `status` (menu and tables, own home), `retro` (menu with collapsible groups and colored icons), `desktop` (window, taskbar, start menu; only Crystal desktop). `Shell.tsx` and `modules/home/Home.tsx` switch on it.
+- `skins/<id>/skin.css` restyles the shared `px-*` classes under `.sk-<id>`. Parts common to the three retro skins are in `skins/retro.css`.
+- `modules/shell/nav.ts` groups the menu once for every frame, `lib/overview.ts` holds the numbers for every home page.
+
+To add one: add an entry to `skins/index.ts`, write `skin.css`, import it in `Shell.tsx`, and add the id to `docs/screenshots.mjs`. A skin borrows the look of menus, buttons and tables. Only Crystal desktop imitates a whole desktop, the owner wants every other skin to keep the normal page with a menu.
+
+Take the idea of an era or a genre, then draw it yourself. Do not name a skin after a product and do not reuse its logo, icons, wallpaper or sounds.
+
 ## Making another design
 
 1. Change the palette in `tokens.css` and `themes.tsx`, then font, radius and sidebar width. Check the stock pages too: `/create`, `/settings`, `/docs`.
 2. Change the layout in `Shell.tsx`, `HomePage.tsx` and `CatalogPage.tsx`. Shared pieces are in `components/ui.tsx`, styles in `theme/portal.css`.
 3. Keep `lib/` as it is: data loading and scoring do not depend on the look.
 4. Run `sh dev-sync.sh`, then look at every page in the browser in light, dark and narrow modes. Passing types does not mean it looks right.
-5. Update the screenshots with the portal running: `node docs/screenshots.mjs http://localhost:7008`.
+5. To look at every page in every skin at once: `node docs/screenshots.mjs http://localhost:3000 --check <folder> [width] [skin]`. Use width 600 for narrow screens.
+6. Update the screenshots with the portal running: `node docs/screenshots.mjs http://localhost:7008`.
 
 ## Known traps
 
+- Inside the desktop window `100vh` and `@media` see the browser, not the window. Use `height: 100%` and wrapping layouts.
+- Light and dark must stay first in the theme list: without a saved choice Backstage takes the first theme of the matching variant.
+- Do not run `dev-sync.sh --types-only` while the dev server is open. It swaps the sources under the server, which then serves a blank page until a full `dev-sync.sh`.
 - Do not disable `theme:app/light` and `theme:app/dark` in the config. Our themes reuse these ids, so the app fails with "App has no themes" and a blank page.
 - Pages show a second header unless the override passes `noHeader: true`. The entity page needs this as well.
 - One entity of a disallowed kind makes the catalog reject the whole YAML file. Allowed kinds are in `catalog.rules` (`Domain` was added there).

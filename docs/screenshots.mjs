@@ -1,20 +1,39 @@
 // Updates docs/*.png from a running portal. Needs Node 22+ and Chrome or Edge, no npm packages.
 // Usage: node docs/screenshots.mjs [http://localhost:7008]   (set CHROME to use another browser)
+// To check every page in every skin: node docs/screenshots.mjs http://localhost:3000 --check <folder> [width] [skin]
 import { spawn } from 'node:child_process';
-import { existsSync, mkdtempSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const base = process.argv[2] ?? 'http://localhost:7008';
 const port = 9333;
-const shots = [
-  ['overview-light', '/', 'light', '.px-kpis'],
-  ['overview-dark', '/', 'dark', '.px-kpis'],
-  ['catalog', '/catalog', 'light', '.px-table'],
-  ['component', '/catalog/default/component/orders', 'light', '.px-rel'],
-  ['component-dark', '/catalog/default/component/orders', 'dark', '.px-rel'],
-];
+const [mode, folder, widthArg, onlySkin] = process.argv.slice(3);
+const check = mode === '--check';
+const width = check ? Number(widthArg ?? 1440) : 1440;
+const out = check ? folder : dirname(fileURLToPath(import.meta.url));
+const skins = ['boards', 'status', 'meadow', 'aurora', 'crystal', 'crystal-desktop'];
+const pages = {
+  home: ['/', 'main'],
+  catalog: ['/catalog', '.px-table'],
+  component: ['/catalog/default/component/orders', '.px-rel'],
+  graph: ['/catalog-graph', '.dg-page svg'],
+  create: ['/create', 'h1, h2, h3, h4'],
+  settings: ['/settings', 'h1, h2, h3, h4'],
+};
+// File name, path, "light", "dark" or a skin id, selector to wait for.
+const shots = check
+  ? skins.filter(s => !onlySkin || s === onlySkin)
+      .flatMap(s => Object.entries(pages).map(([name, [path, ready]]) => [`${s}-${name}`, path, s, ready]))
+  : [
+      ['overview-light', '/', 'light', '.px-kpis'],
+      ['overview-dark', '/', 'dark', '.px-kpis'],
+      ['catalog', '/catalog', 'light', '.px-table'],
+      ['component', '/catalog/default/component/orders', 'light', '.px-rel'],
+      ['component-dark', '/catalog/default/component/orders', 'dark', '.px-rel'],
+      ...skins.flatMap(s => ['home', 'catalog'].map(name => [`skins/${s}-${name}`, pages[name][0], s, pages[name][1]])),
+    ];
 const browser = [
   process.env.CHROME,
   'C:/Program Files/Google/Chrome/Application/chrome.exe',
@@ -51,9 +70,12 @@ try {
   const send = (method, params = {}) =>
     new Promise(r => { pending.set(++id, r); ws.send(JSON.stringify({ id, method, params })); });
 
-  await send('Emulation.setDeviceMetricsOverride', { width: 1440, height: 960, deviceScaleFactor: 1.5, mobile: false });
-  for (const [name, path, scheme, ready] of shots) {
-    await send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-color-scheme', value: scheme }] });
+  await send('Emulation.setDeviceMetricsOverride', { width, height: 960, deviceScaleFactor: 1.5, mobile: false });
+  let preset;
+  await send('Page.enable');
+  for (const [name, path, theme, ready] of shots) {
+    if (preset) await send('Page.removeScriptToEvaluateOnNewDocument', { identifier: preset });
+    preset = (await send('Page.addScriptToEvaluateOnNewDocument', { source: `localStorage.setItem('theme', '${theme}')` })).identifier;
     await send('Page.navigate', { url: base + path });
     let found = false;
     for (let i = 0; i < 60 && !found; i++) {
@@ -64,7 +86,9 @@ try {
     if (!found) throw new Error(`${path} did not load`);
     await sleep(1500);
     const { data } = await send('Page.captureScreenshot', { format: 'png' });
-    writeFileSync(fileURLToPath(new URL(`./${name}.png`, import.meta.url)), Buffer.from(data, 'base64'));
+    const file = join(out, `${name}.png`);
+    mkdirSync(dirname(file), { recursive: true });
+    writeFileSync(file, Buffer.from(data, 'base64'));
     console.log(`${name}.png`);
   }
   ws.close();

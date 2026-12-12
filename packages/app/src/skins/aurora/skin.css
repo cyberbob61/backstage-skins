@@ -1,0 +1,22 @@
+/* Aurora: 2007. Dark teal glass menu with glossy highlights. */
+.sk-aurora .px-sidebar { color: #fff; background: linear-gradient(160deg, #0b2d37, #1b5a66 60%, #2a7d7a); border-right-color: #04161d; box-shadow: inset -1px 0 0 rgb(255 255 255 / 25%); }
+.sk-aurora .px-brand { font-weight: 600; background: linear-gradient(rgb(255 255 255 / 38%), rgb(255 255 255 / 12%) 48%, rgb(0 0 0 / 32%) 50%, rgb(0 0 0 / 12%)); border-bottom: 1px solid #04161d; text-shadow: 0 1px 3px #000; }
+.sk-aurora .sk-group summary { color: #c9e6ea; font-size: 12px; }
+.sk-aurora .px-sidebar .px-nav-item { color: #fff; }
+.sk-aurora .px-sidebar .px-nav-item:hover { border-color: rgb(255 255 255 / 28%); background: linear-gradient(rgb(255 255 255 / 22%), rgb(255 255 255 / 6%)); color: #fff; }
+.sk-aurora .px-sidebar .px-nav-item.is-active { border-color: rgb(255 255 255 / 45%); background: linear-gradient(rgb(255 255 255 / 34%), rgb(255 255 255 / 14%) 50%, rgb(0 0 0 / 14%) 50%, rgb(255 255 255 / 10%)); color: #fff; }
+.sk-aurora .px-nav-bottom { border-top-color: rgb(0 0 0 / 55%); background: linear-gradient(rgb(120 135 140 / 60%), rgb(38 46 50 / 85%) 48%, rgb(6 10 12 / 90%) 50%, rgb(18 28 32 / 90%)); }
+.sk-aurora .sk-picker { color: #fff; }
+.sk-aurora .sk-picker:hover { background: rgb(255 255 255 / 22%); }
+
+.sk-aurora .px-panel > header { border-bottom: 1px solid var(--px-border); background: linear-gradient(#fff, #eef5f8); }
+.sk-aurora .px-panel h2 { font-weight: 600; color: var(--px-accent); }
+.sk-aurora .px-table th { padding: 6px 14px; background: linear-gradient(#fff 50%, #f1f5f7 50%); border-right: 1px solid #e3eaee; }
+.sk-aurora .px-table tbody tr:hover { background: linear-gradient(#f5fcff, #d5f0fa); }
+.sk-aurora .px-actions .px-btn { border-color: #707f86; background: linear-gradient(#f4f4f4, #ececec 48%, #dcdcdc 50%, #cfcfcf); }
+.sk-aurora .px-actions .px-btn:hover { border-color: #3c7fb1; background: linear-gradient(#eaf6fd, #d7effc 48%, #bde6fd 50%, #a7d9f5); }
+.sk-aurora .px-actions .px-btn-solid { border-color: #0a2e3b; color: #fff; background: linear-gradient(#6b98a8, #2a5f72 48%, #12424f 50%, #22707c); }
+.sk-aurora .px-actions .px-btn-solid:hover { color: #fff; border-color: #0a2e3b; background: linear-gradient(#83b3c4, #34748b 48%, #17525f 50%, #2c8793); }
+/* Glossy progress bar */
+.sk-aurora .px-score-track, .sk-aurora .px-bar { height: 11px; border: 1px solid #b2bcc1; background: linear-gradient(#fff, #dfe4e6 50%, #cdd4d7 50%, #e6eaec); }
+.sk-aurora :is(.px-score-track, .px-bar) > span { border-radius: 2px; background-image: linear-gradient(rgb(255 255 255 / 70%), rgb(255 255 255 / 25%) 50%, transparent 50%, rgb(255 255 255 / 30%)); }

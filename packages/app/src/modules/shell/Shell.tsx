@@ -1,21 +1,35 @@
-import { ReactNode, useEffect, useState } from 'react';
+import { Fragment, ReactNode, useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import {
-  appThemeApiRef, configApiRef, coreExtensionData, createExtension, createExtensionInput,
+  configApiRef, coreExtensionData, createExtension, createExtensionInput,
   createFrontendModule, identityApiRef, useApi,
 } from '@backstage/frontend-plugin-api';
 import { NavContentBlueprint, SignInPageBlueprint } from '@backstage/plugin-app-react';
 import { ProxiedSignInPage } from '@backstage/core-components';
 import { SearchModal, SearchModalProvider, useSearchModal } from '@backstage/plugin-search';
-import { RiContrast2Line, RiSearchLine } from '@remixicon/react';
-import { darkTheme, lightTheme } from '../../theme/themes';
+import { RiArrowRightSLine, RiSearchLine } from '@remixicon/react';
+import { crumbsOf } from '../../lib/crumbs';
+import { useSkin } from '../../skins';
+import { SkinPicker } from '../../skins/SkinPicker';
+import { Desktop } from '../../skins/desktop/Desktop';
+import { Wallpaper } from '../../skins/desktop/Wallpaper';
+import { DeskProvider, DeskWindow } from '../../skins/desktop/window';
+import { themes } from '../../theme/themes';
+import { groupNav, NavGroups, NavItem } from './nav';
+import '../../skins/retro.css';
+import '../../skins/boards/skin.css';
+import '../../skins/status/skin.css';
+import '../../skins/meadow/skin.css';
+import '../../skins/aurora/skin.css';
+import '../../skins/crystal/skin.css';
+import '../../skins/desktop/desktop.css';
 
-const NavLink = ({ to, icon, title }: { to: string; icon: ReactNode; title: string }) => {
+const NavLink = ({ to, icon, title, tone }: NavItem) => {
   const { pathname } = useLocation();
   const active = to === '/' ? pathname === '/' : pathname === to || pathname.startsWith(`${to}/`);
   return (
     <Link to={to} title={title} className={`px-nav-item ${active ? 'is-active' : ''}`} aria-current={active ? 'page' : undefined}>
-      <span className="px-nav-icon">{icon}</span>
+      <span className="px-nav-icon" data-tone={tone}>{icon}</span>
       <span className="px-nav-text">{title}</span>
     </Link>
   );
@@ -47,84 +61,103 @@ const Search = () => {
 
 const UserRow = () => {
   const identityApi = useApi(identityApiRef);
-  const themeApi = useApi(appThemeApiRef);
   const [name, setName] = useState('Guest');
   useEffect(() => {
     identityApi.getProfileInfo().then(p => p.displayName && setName(p.displayName), () => {});
   }, [identityApi]);
-  const toggle = () => {
-    const isDark = document.body.getAttribute('data-theme-mode') === 'dark';
-    themeApi.setActiveThemeId(isDark ? 'light' : 'dark');
-  };
   return (
     <div className="px-user">
       <Link to="/settings" className="px-owner" title="Settings">
         <span className="px-avatar" aria-hidden>{name.slice(0, 2).toUpperCase()}</span>
         <span className="px-nav-text">{name}</span>
       </Link>
-      <button type="button" className="px-icon-btn" onClick={toggle} aria-label="Switch light or dark theme" title="Switch theme">
-        <RiContrast2Line size={17} />
-      </button>
+      <SkinPicker />
     </div>
   );
 };
 
-// Shorter labels than the plugins' own titles.
-const labels: Record<string, string> = {
-  'page:home': 'Overview',
-  'page:catalog-graph': 'Dependency graph',
-  'page:catalog-import': 'Register component',
+const Sidebar = ({ title, nav, retro }: { title: string; nav: NavGroups; retro: boolean }) => {
+  const group = (name: string, items: NavItem[]) => {
+    if (items.length === 0) return null;
+    const links = items.map(i => <NavLink key={i.to} {...i} />);
+    if (retro) {
+      return <details open className="sk-group"><summary title={name}><span className="px-nav-text">{name}</span></summary>{links}</details>;
+    }
+    return <>{name !== 'Portal' && <h3 className="px-nav-text">{name}</h3>}{links}</>;
+  };
+  return (
+    <nav className="px-sidebar" aria-label="Main">
+      <Link to="/" className="px-brand" title={title}>
+        <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden>
+          <rect width="26" height="26" rx="7" fill="var(--px-solid)" />
+          <path d="M7 8h8M7 13h12M7 18h5" stroke="var(--px-solid-text)" strokeWidth="2.4" strokeLinecap="round" />
+        </svg>
+        <span className="px-nav-text">{title}</span>
+      </Link>
+      <SearchModalProvider><Search /></SearchModalProvider>
+      <div className="px-nav-scroll">
+        {group('Portal', nav.main)}
+        {group('Software', nav.software)}
+        {group('Self-service', nav.selfService)}
+        {group('Plugins', nav.plugins)}
+      </div>
+      <div className="px-nav-bottom">{nav.settings.map(i => <NavLink key={i.to} {...i} />)}<UserRow /></div>
+    </nav>
+  );
 };
 
 const navContent = NavContentBlueprint.make({
   params: {
     component: ({ navItems }) => {
       const title = useApi(configApiRef).getOptionalString('app.title') ?? 'Portal';
-      const nav = navItems.withComponent(i => (
-        <NavLink to={i.href} icon={i.icon} title={labels[i.node.spec.id] ?? i.title} />
-      ));
-      nav.take('page:search');
-      nav.take('page:app-visualizer');
-      const home = nav.take('page:home');
-      const notifications = nav.take('page:notifications');
-      const catalog = nav.take('page:catalog');
-      const apis = nav.take('page:api-docs');
-      const graph = nav.take('page:catalog-graph');
-      const docs = nav.take('page:techdocs');
-      const create = nav.take('page:scaffolder');
-      const register = nav.take('page:catalog-import');
-      const settings = nav.take('page:user-settings');
-      const rest = nav.rest({ sortBy: 'title' });
-      return (
-        <nav className="px-sidebar" aria-label="Main">
-          <Link to="/" className="px-brand" title={title}>
-            <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden>
-              <rect width="26" height="26" rx="7" fill="var(--px-solid)" />
-              <path d="M7 8h8M7 13h12M7 18h5" stroke="var(--px-solid-text)" strokeWidth="2.4" strokeLinecap="round" />
-            </svg>
-            <span className="px-nav-text">{title}</span>
-          </Link>
-          <SearchModalProvider><Search /></SearchModalProvider>
-          <div className="px-nav-scroll">
-            {home}
-            {notifications}
-            <h3 className="px-nav-text">Software</h3>
-            {catalog}
-            {apis}
-            {graph}
-            {docs}
-            <h3 className="px-nav-text">Self-service</h3>
-            {create}
-            {register}
-            {rest.length > 0 && <h3 className="px-nav-text">Plugins</h3>}
-            {rest}
-          </div>
-          <div className="px-nav-bottom">{settings}<UserRow /></div>
-        </nav>
-      );
+      const frame = useSkin()?.frame;
+      const nav = groupNav(navItems);
+      if (frame === 'desktop') {
+        return <Desktop title={title} nav={nav} search={<SearchModalProvider><Search /></SearchModalProvider>} />;
+      }
+      return <Sidebar title={title} nav={nav} retro={frame === 'retro'} />;
     },
   },
 });
+
+const TopBar = () => {
+  const crumbs = crumbsOf(useLocation().pathname);
+  return (
+    <nav className="sk-topbar" aria-label="Breadcrumbs">
+      {crumbs.map((c, i) => (
+        <Fragment key={c.to}>
+          {i > 0 && <RiArrowRightSLine size={15} aria-hidden />}
+          <Link to={c.to} aria-current={i === crumbs.length - 1 ? 'page' : undefined}>{c.title}</Link>
+        </Fragment>
+      ))}
+    </nav>
+  );
+};
+
+const Layout = ({ nav, children }: { nav: ReactNode; children: ReactNode }) => {
+  const skin = useSkin();
+  if (skin?.frame === 'desktop') {
+    return (
+      <DeskProvider>
+        <div className="px-shell dk sk-retro sk-crystal">
+          <Wallpaper />
+          {nav}
+          <DeskWindow>{children}</DeskWindow>
+        </div>
+      </DeskProvider>
+    );
+  }
+  const retro = skin?.frame === 'retro' ? 'sk-retro' : '';
+  return (
+    <div className={`px-shell ${skin ? `sk-${skin.id}` : ''} ${retro}`}>
+      {nav}
+      <div className="px-content">
+        {skin?.frame === 'boards' && <TopBar />}
+        {children}
+      </div>
+    </div>
+  );
+};
 
 // Replaces the built-in "app/layout" extension.
 const layout = createExtension({
@@ -137,10 +170,9 @@ const layout = createExtension({
   output: [coreExtensionData.reactElement],
   factory: ({ inputs }) => [
     coreExtensionData.reactElement(
-      <div className="px-shell">
-        {inputs.nav.get(coreExtensionData.reactElement)}
-        <div className="px-content">{inputs.content.get(coreExtensionData.reactElement)}</div>
-      </div>,
+      <Layout nav={inputs.nav.get(coreExtensionData.reactElement)}>
+        {inputs.content.get(coreExtensionData.reactElement)}
+      </Layout>,
     ),
   ],
 });
@@ -154,5 +186,5 @@ const signInPage = SignInPageBlueprint.make({
 
 export const shellModule = createFrontendModule({
   pluginId: 'app',
-  extensions: [layout, navContent, signInPage, lightTheme, darkTheme],
+  extensions: [layout, navContent, signInPage, ...themes],
 });

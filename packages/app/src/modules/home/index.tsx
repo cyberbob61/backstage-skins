@@ -5,7 +5,7 @@ export const homeModule = createFrontendModule({
   pluginId: 'home',
   extensions: [
     HomePageLayoutBlueprint.make({
-      params: { loader: () => import('./HomePage').then(m => m.HomePage) },
+      params: { loader: () => import('./Home').then(m => m.Home) },
     }),
   ],
 });

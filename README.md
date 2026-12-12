@@ -1,12 +1,29 @@
 # Backstage with a redesigned UI
 
-A custom interface for [Backstage](https://backstage.io) 1.57.4: its own navigation, an overview dashboard, a new catalog, readiness scorecards, light and dark themes.
+A custom interface for [Backstage](https://backstage.io) 1.57.4: its own navigation, an overview dashboard, a new catalog, readiness scorecards, light and dark themes, and six more skins.
 
 ![Overview](docs/overview-light.png)
 
 | Dark theme | Catalog | Component page |
 |---|---|---|
 | ![Dark](docs/overview-dark.png) | ![Catalog](docs/catalog.png) | ![Component](docs/component.png) |
+
+## Skins
+
+Pick one with the palette icon or in Settings. It switches at once, and your browser remembers the choice.
+
+| Skin | Look | Overview | Catalog |
+|---|---|---|---|
+| Boards | Dark monitoring dashboard: gauge, bars, a grid of checks, filter by owner | ![Boards](docs/skins/boards-home.png) | ![Boards catalog](docs/skins/boards-catalog.png) |
+| Status | Classic status page: dense tables where the cell color is the message | ![Status](docs/skins/status-home.png) | ![Status catalog](docs/skins/status-catalog.png) |
+| Meadow | Early 2000s: bright blue menu with boxed groups, beige controls, segmented bars | ![Meadow](docs/skins/meadow-home.png) | ![Meadow catalog](docs/skins/meadow-catalog.png) |
+| Aurora | 2007: dark teal glass menu, glossy buttons and bars | ![Aurora](docs/skins/aurora-home.png) | ![Aurora catalog](docs/skins/aurora-catalog.png) |
+| Crystal | 2009: light menu with pale blue glass | ![Crystal](docs/skins/crystal-home.png) | ![Crystal catalog](docs/skins/crystal-catalog.png) |
+| Crystal desktop | Crystal as a whole desktop: the portal runs in a window over a wallpaper, with a start menu and a taskbar | ![Crystal desktop](docs/skins/crystal-desktop-home.png) | ![Crystal desktop catalog](docs/skins/crystal-desktop-catalog.png) |
+
+In Crystal desktop you can drag the window, resize it by the corner, drop it on the left or right edge to take half of the screen, or on the top edge to maximize.
+
+The styles and the wallpaper are made for this project in plain CSS and SVG.
 
 ## Dependency graph
 
@@ -44,10 +61,11 @@ The image is built from `@backstage/create-app`, then the files from this reposi
 | `packages/app/src/modules/shell` | Layout, navigation, sign-in |
 | `packages/app/src/modules/home` | Overview dashboard |
 | `packages/app/src/modules/catalog` | Catalog, API list, entity page |
+| `packages/app/src/skins` | Six extra skins and the list of them |
 | `packages/app/src/lib/scorecard.ts` | Readiness checks and levels |
 | `examples/` | Made-up demo data |
 
-When you change colors, edit both `tokens.css` and `themes.tsx`.
+When you change colors, edit both `tokens.css` and `themes.tsx`. Extra skins keep all colors in `skins/index.ts`.
 
 ## Readiness checks
 
