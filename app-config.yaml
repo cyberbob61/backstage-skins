@@ -15,6 +15,11 @@ app:
         config:
           path: /
 
+    # Forms of the templates use the Backstage UI inputs.
+    - sub-page:scaffolder/templates:
+        config:
+          enableBackstageUi: true
+
     # Entity page: our cards first, the plain tables they replace are off.
     - entity-card:catalog/readiness
     - entity-card:catalog/relations

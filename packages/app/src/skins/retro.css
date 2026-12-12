@@ -45,3 +45,6 @@
   .sk-group summary::after { margin: 0; }
   .sk-retro .px-page, .sk-retro .px-entity { padding-left: 16px; padding-right: 16px; }
 }
+
+/* Create page (the create-page module) */
+.sk-retro { --cp-page-width: none; --cp-page-padding: 20px 24px 32px; --cp-title-size: 22px; --cp-title-weight: 400; --cp-title-color: var(--px-accent); --cp-control-radius: 3px; --cp-control-height: 28px; }

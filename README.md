@@ -42,6 +42,12 @@ An arrow points to what is needed. Select a node to see everything that breaks i
 
 Drag the line between two headings to change the column width. Point at a table and use − and + below it to change its size. This is another module from backstage-modules, [resizable-tables](https://github.com/cyberbob61/backstage-modules/tree/main/plugins/resizable-tables).
 
+## Create page
+
+[![Create page](https://raw.githubusercontent.com/cyberbob61/backstage-modules/main/plugins/create-page/docs/templates.png)](https://github.com/cyberbob61/backstage-modules/tree/main/plugins/create-page)
+
+Template cards with your last run, a list of runs with Run again, a panel that says what a template will do, and a compact reference of actions and extensions. The module is [create-page](https://github.com/cyberbob61/backstage-modules/tree/main/plugins/create-page).
+
 ## Modules
 
 Settings has a Modules tab that lists the installed plugins and modules and switches them on and off in your browser. It comes from [module-manager](https://github.com/cyberbob61/backstage-modules/tree/main/plugins/module-manager). If a page stops working, open the portal with `?enable-all-modules`.

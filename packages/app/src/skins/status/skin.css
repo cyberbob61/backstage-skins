@@ -80,3 +80,9 @@
   .sk-status .px-sidebar .px-nav-item { height: 30px; }
 }
 .sk-status .dg :is(.dg-select, .dg-input) { border-radius: 0; }
+
+/* Create page (the create-page module) */
+.sk-status { --cp-page-width: none; --cp-page-padding: 14px 18px 30px; --cp-title-size: 17px; --cp-title-weight: 700; --cp-control-radius: 0px; --cp-control-height: 27px; --cp-radius: 0px; }
+.sk-status .cp-tabs { gap: 4px; margin-bottom: 10px; border-bottom: 2px solid var(--px-solid); }
+.sk-status .cp-tabs a { padding: 5px 10px; border: 0; background: var(--px-surface-2); font-size: 12px; }
+.sk-status .cp-tabs a[aria-current] { background: var(--px-solid); color: #fff; }

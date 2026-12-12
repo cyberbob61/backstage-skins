@@ -8,9 +8,10 @@ RUN npx -y @backstage/create-app@0.9.4
 WORKDIR /w/example-app
 COPY packages/app/package.json packages/app/package.json
 # Modules come from their own repository, pinned to a commit.
-ADD https://github.com/cyberbob61/backstage-modules.git#b008cd1ce3a46bb334a2641d02098bc5de70cdb0:plugins/dependency-graph plugins/dependency-graph
-ADD https://github.com/cyberbob61/backstage-modules.git#b008cd1ce3a46bb334a2641d02098bc5de70cdb0:plugins/resizable-tables plugins/resizable-tables
-ADD https://github.com/cyberbob61/backstage-modules.git#b008cd1ce3a46bb334a2641d02098bc5de70cdb0:plugins/module-manager plugins/module-manager
+ADD https://github.com/cyberbob61/backstage-modules.git#2aea7507629abc90463d6f2b48d3e964db3be1d2:plugins/dependency-graph plugins/dependency-graph
+ADD https://github.com/cyberbob61/backstage-modules.git#2aea7507629abc90463d6f2b48d3e964db3be1d2:plugins/resizable-tables plugins/resizable-tables
+ADD https://github.com/cyberbob61/backstage-modules.git#2aea7507629abc90463d6f2b48d3e964db3be1d2:plugins/module-manager plugins/module-manager
+ADD https://github.com/cyberbob61/backstage-modules.git#2aea7507629abc90463d6f2b48d3e964db3be1d2:plugins/create-page plugins/create-page
 RUN yarn install
 RUN rm -rf packages/app/src examples
 COPY packages/app/src packages/app/src

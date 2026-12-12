@@ -187,3 +187,7 @@
 
 /* The stock theme switcher in Settings expects two or three themes. */
 .MuiToggleButtonGroup-root { flex-wrap: wrap; }
+
+/* Backstage UI lists sit on the page background, where the stock hover color cannot be seen. */
+.px-content .bui-ListRow[data-selection-mode]:is([data-hovered], [data-focus-visible]) { background: var(--px-surface-2); }
+.px-content .bui-ListRow[data-selection-mode][data-selected] { background: var(--px-accent-soft); }

@@ -115,3 +115,18 @@ body {
   --mm-warn: var(--px-amber);
   --mm-warn-soft: var(--px-amber-soft);
 }
+
+/* Colors for the create-page module */
+body {
+  --cp-surface: var(--px-surface); --cp-muted: var(--px-surface-2); --cp-hover: var(--px-hover);
+  --cp-border: var(--px-border); --cp-border-strong: var(--px-border-strong);
+  --cp-text: var(--px-text); --cp-text-2: var(--px-text-2); --cp-text-3: var(--px-text-3);
+  --cp-accent: var(--px-accent); --cp-accent-soft: var(--px-accent-soft);
+  --cp-blue: var(--px-blue); --cp-blue-soft: var(--px-blue-soft);
+  --cp-teal: var(--px-teal); --cp-teal-soft: var(--px-teal-soft);
+  --cp-violet: var(--px-violet); --cp-violet-soft: var(--px-violet-soft);
+  --cp-green: var(--px-green); --cp-green-soft: var(--px-green-soft);
+  --cp-amber: var(--px-amber); --cp-amber-soft: var(--px-amber-soft);
+  --cp-red: var(--px-red); --cp-red-soft: var(--px-red-soft);
+  --cp-radius: var(--px-radius); --cp-shadow: var(--px-shadow);
+}

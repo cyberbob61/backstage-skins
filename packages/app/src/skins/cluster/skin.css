@@ -80,3 +80,10 @@
   .sk-cluster .px-sidebar .px-nav-item { height: 38px; padding: 0; }
   .sk-cluster :is(.px-page, .px-entity, .dg-page) { padding-left: 16px; padding-right: 16px; }
 }
+
+/* Create page (the create-page module) */
+.sk-cluster { --cp-page-width: none; --cp-page-padding: 20px 24px 32px; --cp-control-radius: 4px; --cp-radius: 4px; --cp-shadow: var(--cl-lift); }
+.sk-cluster .cp-title h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.sk-cluster .cp-title p { margin-top: 0; }
+.sk-cluster :is(.cp-panel, .cp-card) { border: 0; }
+.sk-cluster .cp-crumbs { display: none; }

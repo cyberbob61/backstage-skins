@@ -60,3 +60,7 @@
   .bd-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-areas: 'gauge gauge' 'a b' 'c d' 'checks checks' 'systems systems' 'heat heat'; }
 }
 .sk-boards.px-shell .px-toolbar .px-select, .sk-boards .dg :is(.dg-select, .dg-input) { border-radius: 2px; }
+
+/* Create page (the create-page module) */
+.sk-boards { --cp-page-width: none; --cp-page-padding: 16px 20px 32px; --cp-title-size: 20px; --cp-control-radius: 2px; }
+.sk-boards .cp-crumbs { display: none; }

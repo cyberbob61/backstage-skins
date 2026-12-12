@@ -111,3 +111,6 @@
 .dk .is-max .dk-title { padding-left: 10px; }
 .dk .dk-tray .sk-picker { color: #fff; }
 .dk .dk-tray .sk-picker:hover { background: rgb(255 255 255 / 20%); }
+
+/* The address bar shows the path already (the create-page module) */
+.dk .cp-crumbs { display: none; }

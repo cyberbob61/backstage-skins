@@ -26,3 +26,8 @@
 .sk-meadow .px-score-track { height: 11px; border: 1px solid #8e8f8a; background: #fff; }
 .sk-meadow .px-score-track > span { border-radius: 0; background: repeating-linear-gradient(90deg, currentColor 0 6px, transparent 6px 8px); }
 @media (max-width: 820px) { .sk-meadow .sk-group .px-nav-item.is-active { background: #fff !important; } }
+
+/* Create page (the create-page module) */
+.sk-meadow .cp-tabs { gap: 2px; }
+.sk-meadow .cp-tabs a { padding: 5px 11px; border: 1px solid #aca899; border-bottom: 0; border-radius: 4px 4px 0 0; background: linear-gradient(#fff, #ece9d8); }
+.sk-meadow .cp-tabs a[aria-current] { border-top: 3px solid #f0a13c; background: #fff; }

@@ -39,6 +39,10 @@ It lives in https://github.com/cyberbob61/backstage-modules, with its own CLAUDE
 
 Also a module from backstage-modules, `plugins/resizable-tables`, added the same way. It handles every table by itself, so tables here need no extra code. Its colors come from the `--rt-*` block in `theme/tokens.css`.
 
+## Create page
+
+Also from backstage-modules, `plugins/create-page`. Its colors come from the `--cp-*` block in `theme/tokens.css`, sizes and tabs of a skin are at the end of its `skin.css`. `enableBackstageUi` in `app-config.yaml` gives the template forms bordered inputs.
+
 ## Module manager
 
 The Modules tab in Settings, `plugins/module-manager` in backstage-modules. It can switch off any package that Backstage discovers, so the portal's own code must not call an API of an optional plugin without a fallback. Its colors come from the `--mm-*` block in `theme/tokens.css`.
