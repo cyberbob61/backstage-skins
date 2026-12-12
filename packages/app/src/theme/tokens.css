@@ -93,3 +93,25 @@ body {
   --dg-green: var(--px-green); --dg-green-soft: var(--px-green-soft);
   --dg-red: var(--px-red); --dg-red-soft: var(--px-red-soft);
 }
+
+/* Colors for the resizable-tables module */
+body {
+  --rt-surface: var(--px-surface);
+  --rt-hover: var(--px-hover);
+  --rt-border: var(--px-border-strong);
+  --rt-text: var(--px-text);
+  --rt-accent: var(--px-accent);
+}
+
+/* Colors for the module-manager module */
+body {
+  --mm-surface: var(--px-surface);
+  --mm-muted: var(--px-surface-2);
+  --mm-border: var(--px-border);
+  --mm-control: var(--px-text-3);
+  --mm-text: var(--px-text);
+  --mm-text-2: var(--px-text-2);
+  --mm-accent: var(--px-accent);
+  --mm-warn: var(--px-amber);
+  --mm-warn-soft: var(--px-amber-soft);
+}

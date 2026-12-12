@@ -38,6 +38,14 @@ Nodes are connected by springs: drag one and the rest follow. You can also drag 
 
 An arrow points to what is needed. Select a node to see everything that breaks if it fails and everything it needs to work.
 
+## Resizable tables
+
+Drag the line between two headings to change the column width. Point at a table and use − and + below it to change its size. This is another module from backstage-modules, [resizable-tables](https://github.com/cyberbob61/backstage-modules/tree/main/plugins/resizable-tables).
+
+## Modules
+
+Settings has a Modules tab that lists the installed plugins and modules and switches them on and off in your browser. It comes from [module-manager](https://github.com/cyberbob61/backstage-modules/tree/main/plugins/module-manager). If a page stops working, open the portal with `?enable-all-modules`.
+
 ## Run it
 
 You only need Docker. The first build takes several minutes and wants about 4 GB of free memory.

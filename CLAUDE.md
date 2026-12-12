@@ -35,6 +35,14 @@ Backstage renders pages with two UI systems, so colors live in two places and mu
 
 It lives in https://github.com/cyberbob61/backstage-modules, with its own CLAUDE.md. Change it there, push, then update the commit in the `ADD` line of `Dockerfile`. The app finds it through the dependency in `packages/app/package.json`. Its colors come from the `--dg-*` block in `theme/tokens.css`.
 
+## Resizable tables
+
+Also a module from backstage-modules, `plugins/resizable-tables`, added the same way. It handles every table by itself, so tables here need no extra code. Its colors come from the `--rt-*` block in `theme/tokens.css`.
+
+## Module manager
+
+The Modules tab in Settings, `plugins/module-manager` in backstage-modules. It can switch off any package that Backstage discovers, so the portal's own code must not call an API of an optional plugin without a fallback. Its colors come from the `--mm-*` block in `theme/tokens.css`.
+
 ## Skins
 
 The rules above describe the default pair: Paper (theme id `light`) and Ink (theme id `dark`). Keep these ids, see the traps below. Each extra skin is a Backstage theme that may also change the page frame.
