@@ -1,4 +1,6 @@
-import { ThemeBlueprint } from '@backstage/plugin-app-react';
+import { createTranslationMessages } from '@backstage/frontend-plugin-api';
+import { ThemeBlueprint, TranslationBlueprint } from '@backstage/plugin-app-react';
+import { userSettingsTranslationRef } from '@backstage/plugin-user-settings/alpha';
 import {
   UnifiedThemeProvider,
   createUnifiedTheme,
@@ -164,3 +166,14 @@ const skinThemes = skins.map(skin => {
 
 // The default pair goes first: "same as system" picks the first light or dark theme.
 export const themes = [lightTheme, darkTheme, ...skinThemes];
+
+// Settings takes the names of these two themes from its translations, not from the theme title.
+export const themeNames = TranslationBlueprint.make({
+  name: 'theme-names',
+  params: {
+    resource: createTranslationMessages({
+      ref: userSettingsTranslationRef,
+      messages: { 'themeToggle.names.light': 'Paper', 'themeToggle.names.dark': 'Ink' },
+    }),
+  },
+});

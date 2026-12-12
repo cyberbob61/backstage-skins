@@ -9,7 +9,7 @@ type Colors = Record<
   | 'blue' | 'blue-soft' | 'violet' | 'violet-soft' | 'teal' | 'teal-soft',
   string
 >;
-export type Frame = 'sidebar' | 'boards' | 'status' | 'retro' | 'desktop';
+export type Frame = 'sidebar' | 'boards' | 'status' | 'retro' | 'desktop' | 'cluster';
 export type Skin = {
   id: string;
   title: string;
@@ -57,6 +57,20 @@ const baseSkins: Skin[] = [
       bg: '#ffffff', surface: '#f3f4ef', 'surface-2': '#dfe2da', hover: '#e6e9e0', border: '#b9beb2', 'border-strong': '#8d9388',
       text: '#101210', 'text-2': '#3f453e', 'text-3': '#586056', accent: '#0f3fa0', 'accent-soft': '#dde6f7',
       solid: '#2c332c', 'solid-text': '#ffffff', 'solid-hover': '#465046',
+      ...lightTones,
+    },
+  },
+  {
+    id: 'cluster',
+    title: 'Cluster',
+    variant: 'light',
+    frame: 'cluster',
+    font: "'Roboto Variable', Roboto, system-ui, sans-serif",
+    radius: 4,
+    colors: {
+      bg: '#f2f4f6', surface: '#ffffff', 'surface-2': '#e9ecef', hover: '#f4f7fc', border: '#dde1e6', 'border-strong': '#b4bbc4',
+      text: '#1f2328', 'text-2': '#4d555f', 'text-3': '#626b76', accent: '#2459c4', 'accent-soft': '#e1eafb',
+      solid: '#2f66d8', 'solid-text': '#ffffff', 'solid-hover': '#2555ba',
       ...lightTones,
     },
   },

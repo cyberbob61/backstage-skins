@@ -40,7 +40,7 @@ It lives in https://github.com/cyberbob61/backstage-modules, with its own CLAUDE
 The rules above describe the default pair: Paper (theme id `light`) and Ink (theme id `dark`). Keep these ids, see the traps below. Each extra skin is a Backstage theme that may also change the page frame.
 
 - `skins/index.ts` lists them: id, title, frame, font, radius, colors. Both the `--px-*` variables and Material UI read the colors from there.
-- `frame` picks the layout: `boards` (sidebar, top bar, own home), `status` (menu and tables, own home), `retro` (menu with collapsible groups and colored icons), `desktop` (window, taskbar, start menu; only Crystal desktop). `Shell.tsx` and `modules/home/Home.tsx` switch on it.
+- `frame` picks the layout: `boards` (sidebar, top bar, own home), `status` (menu and tables, own home), `retro` (menu with collapsible groups and colored icons), `desktop` (window, taskbar, start menu; only Crystal desktop), `cluster` (header over the whole page, blue path bar, text menu, own home). `Shell.tsx` and `modules/home/Home.tsx` switch on it.
 - `skins/<id>/skin.css` restyles the shared `px-*` classes under `.sk-<id>`. Parts common to the three retro skins are in `skins/retro.css`.
 - `modules/shell/nav.ts` groups the menu once for every frame, `lib/overview.ts` holds the numbers for every home page.
 
@@ -59,6 +59,7 @@ Take the idea of an era or a genre, then draw it yourself. Do not name a skin af
 
 ## Known traps
 
+- Settings names the `light` and `dark` themes from its translations, not from the theme title. The override is `themeNames` in `themes.tsx`.
 - Inside the desktop window `100vh` and `@media` see the browser, not the window. Use `height: 100%` and wrapping layouts.
 - Light and dark must stay first in the theme list: without a saved choice Backstage takes the first theme of the matching variant.
 - Do not run `dev-sync.sh --types-only` while the dev server is open. It swaps the sources under the server, which then serves a blank page until a full `dev-sync.sh`.

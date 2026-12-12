@@ -11,14 +11,16 @@ import { RiArrowRightSLine, RiSearchLine } from '@remixicon/react';
 import { crumbsOf } from '../../lib/crumbs';
 import { useSkin } from '../../skins';
 import { SkinPicker } from '../../skins/SkinPicker';
+import { ClusterBar } from '../../skins/cluster/ClusterBar';
 import { Desktop } from '../../skins/desktop/Desktop';
 import { Wallpaper } from '../../skins/desktop/Wallpaper';
 import { DeskProvider, DeskWindow } from '../../skins/desktop/window';
-import { themes } from '../../theme/themes';
+import { themeNames, themes } from '../../theme/themes';
 import { groupNav, NavGroups, NavItem } from './nav';
 import '../../skins/retro.css';
 import '../../skins/boards/skin.css';
 import '../../skins/status/skin.css';
+import '../../skins/cluster/skin.css';
 import '../../skins/meadow/skin.css';
 import '../../skins/aurora/skin.css';
 import '../../skins/crystal/skin.css';
@@ -76,7 +78,9 @@ const UserRow = () => {
   );
 };
 
-const Sidebar = ({ title, nav, retro }: { title: string; nav: NavGroups; retro: boolean }) => {
+type SidebarProps = { title: string; nav: NavGroups; retro?: boolean; menuOnly?: boolean };
+
+const Sidebar = ({ title, nav, retro, menuOnly }: SidebarProps) => {
   const group = (name: string, items: NavItem[]) => {
     if (items.length === 0) return null;
     const links = items.map(i => <NavLink key={i.to} {...i} />);
@@ -87,21 +91,25 @@ const Sidebar = ({ title, nav, retro }: { title: string; nav: NavGroups; retro: 
   };
   return (
     <nav className="px-sidebar" aria-label="Main">
-      <Link to="/" className="px-brand" title={title}>
-        <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden>
-          <rect width="26" height="26" rx="7" fill="var(--px-solid)" />
-          <path d="M7 8h8M7 13h12M7 18h5" stroke="var(--px-solid-text)" strokeWidth="2.4" strokeLinecap="round" />
-        </svg>
-        <span className="px-nav-text">{title}</span>
-      </Link>
-      <SearchModalProvider><Search /></SearchModalProvider>
+      {!menuOnly && (
+        <>
+          <Link to="/" className="px-brand" title={title}>
+            <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden>
+              <rect width="26" height="26" rx="7" fill="var(--px-solid)" />
+              <path d="M7 8h8M7 13h12M7 18h5" stroke="var(--px-solid-text)" strokeWidth="2.4" strokeLinecap="round" />
+            </svg>
+            <span className="px-nav-text">{title}</span>
+          </Link>
+          <SearchModalProvider><Search /></SearchModalProvider>
+        </>
+      )}
       <div className="px-nav-scroll">
         {group('Portal', nav.main)}
         {group('Software', nav.software)}
         {group('Self-service', nav.selfService)}
         {group('Plugins', nav.plugins)}
       </div>
-      <div className="px-nav-bottom">{nav.settings.map(i => <NavLink key={i.to} {...i} />)}<UserRow /></div>
+      <div className="px-nav-bottom">{nav.settings.map(i => <NavLink key={i.to} {...i} />)}{!menuOnly && <UserRow />}</div>
     </nav>
   );
 };
@@ -114,6 +122,14 @@ const navContent = NavContentBlueprint.make({
       const nav = groupNav(navItems);
       if (frame === 'desktop') {
         return <Desktop title={title} nav={nav} search={<SearchModalProvider><Search /></SearchModalProvider>} />;
+      }
+      if (frame === 'cluster') {
+        return (
+          <>
+            <ClusterBar title={title} search={<SearchModalProvider><Search /></SearchModalProvider>} />
+            <Sidebar title={title} nav={nav} menuOnly />
+          </>
+        );
       }
       return <Sidebar title={title} nav={nav} retro={frame === 'retro'} />;
     },
@@ -152,7 +168,7 @@ const Layout = ({ nav, children }: { nav: ReactNode; children: ReactNode }) => {
     <div className={`px-shell ${skin ? `sk-${skin.id}` : ''} ${retro}`}>
       {nav}
       <div className="px-content">
-        {skin?.frame === 'boards' && <TopBar />}
+        {(skin?.frame === 'boards' || skin?.frame === 'cluster') && <TopBar />}
         {children}
       </div>
     </div>
@@ -186,5 +202,5 @@ const signInPage = SignInPageBlueprint.make({
 
 export const shellModule = createFrontendModule({
   pluginId: 'app',
-  extensions: [layout, navContent, signInPage, ...themes],
+  extensions: [layout, navContent, signInPage, themeNames, ...themes],
 });

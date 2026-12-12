@@ -13,7 +13,7 @@ const [mode, folder, widthArg, onlySkin] = process.argv.slice(3);
 const check = mode === '--check';
 const width = check ? Number(widthArg ?? 1440) : 1440;
 const out = check ? folder : dirname(fileURLToPath(import.meta.url));
-const skins = ['boards', 'status', 'meadow', 'aurora', 'crystal', 'crystal-desktop'];
+const skins = ['boards', 'status', 'cluster', 'meadow', 'aurora', 'crystal', 'crystal-desktop'];
 const pages = {
   home: ['/', 'main'],
   catalog: ['/catalog', '.px-table'],
