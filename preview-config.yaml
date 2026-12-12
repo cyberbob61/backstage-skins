@@ -1,0 +1,21 @@
+# Preview only: in-memory DB, http://localhost:7008
+app:
+  baseUrl: http://localhost:7008
+backend:
+  baseUrl: http://localhost:7008
+auth:
+  providers:
+    guest:
+      dangerouslyAllowOutsideDevelopment: true
+catalog:
+  locations:
+    - type: file
+      target: ./examples/entities.yaml
+    - type: file
+      target: ./examples/template/template.yaml
+      rules:
+        - allow: [Template]
+    - type: file
+      target: ./examples/org.yaml
+      rules:
+        - allow: [User, Group]

@@ -1,0 +1,453 @@
+# Demo data for the portal. All names are made up.
+---
+apiVersion: backstage.io/v1alpha1
+kind: Domain
+metadata:
+  name: commerce
+  title: Commerce
+  description: Everything between the cart and the parcel
+spec:
+  owner: payments
+---
+apiVersion: backstage.io/v1alpha1
+kind: Domain
+metadata:
+  name: core
+  title: Core platform
+  description: Shared building blocks for all teams
+spec:
+  owner: platform
+---
+apiVersion: backstage.io/v1alpha1
+kind: System
+metadata:
+  name: checkout
+  title: Checkout
+  description: Cart, payments and order processing
+spec:
+  owner: payments
+  domain: commerce
+---
+apiVersion: backstage.io/v1alpha1
+kind: System
+metadata:
+  name: storefront
+  title: Storefront
+  description: Customer-facing web and mobile apps
+spec:
+  owner: web
+  domain: commerce
+---
+apiVersion: backstage.io/v1alpha1
+kind: System
+metadata:
+  name: identity
+  title: Identity
+  description: Sign-in, sessions and permissions
+spec:
+  owner: platform
+  domain: core
+---
+apiVersion: backstage.io/v1alpha1
+kind: System
+metadata:
+  name: data-platform
+  title: Data platform
+  description: Event pipeline, warehouse and reports
+spec:
+  owner: data
+  domain: core
+---
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: payments-api
+  title: Payments API
+  description: Charges cards, issues refunds and reconciles payouts
+  labels:
+    tier: "1"
+  annotations:
+    github.com/project-slug: example/payments-api
+    pagerduty.com/service-id: DEMO-payments-api
+  tags: [go, grpc]
+  links:
+    - url: https://example.com/docs/payments-api
+      title: Documentation
+      type: docs
+    - url: https://example.com/runbooks/payments-api
+      title: Runbook
+      type: runbook
+spec:
+  type: service
+  lifecycle: production
+  owner: payments
+  system: checkout
+  providesApis: [payments]
+  dependsOn: [resource:payments-db, resource:events]
+---
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: orders
+  title: Orders
+  description: Order lifecycle from placement to delivery
+  labels:
+    tier: "1"
+  annotations:
+    github.com/project-slug: example/orders
+  tags: [java, kafka]
+  links:
+    - url: https://example.com/docs/orders
+      title: Documentation
+      type: docs
+    - url: https://example.com/runbooks/orders
+      title: Runbook
+      type: runbook
+spec:
+  type: service
+  lifecycle: production
+  owner: payments
+  system: checkout
+  providesApis: [orders]
+  consumesApis: [payments]
+  dependsOn: [resource:orders-db, resource:events]
+---
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: cart
+  title: Cart
+  description: Keeps shopping carts across devices
+  labels:
+    tier: "2"
+  annotations:
+    github.com/project-slug: example/cart
+  tags: [go, redis]
+  links:
+    - url: https://example.com/docs/cart
+      title: Documentation
+      type: docs
+spec:
+  type: service
+  lifecycle: production
+  owner: payments
+  system: checkout
+  consumesApis: [orders]
+  dependsOn: [resource:cache]
+---
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: fraud-scoring
+  title: Fraud scoring
+  annotations:
+    github.com/project-slug: example/fraud-scoring
+spec:
+  type: service
+  lifecycle: experimental
+  owner: data
+  system: checkout
+  consumesApis: [payments]
+---
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: web-store
+  title: Web store
+  description: Main online shop
+  labels:
+    tier: "1"
+  annotations:
+    github.com/project-slug: example/web-store
+    pagerduty.com/service-id: DEMO-web-store
+  tags: [react, typescript]
+  links:
+    - url: https://example.com/docs/web-store
+      title: Documentation
+      type: docs
+    - url: https://example.com/runbooks/web-store
+      title: Runbook
+      type: runbook
+spec:
+  type: website
+  lifecycle: production
+  owner: web
+  system: storefront
+  consumesApis: [orders, auth]
+---
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: mobile-app
+  title: Mobile app
+  description: iOS and Android shop app
+  labels:
+    tier: "2"
+  annotations:
+    github.com/project-slug: example/mobile-app
+    pagerduty.com/service-id: DEMO-mobile-app
+  tags: [kotlin, swift]
+  links:
+    - url: https://example.com/docs/mobile-app
+      title: Documentation
+      type: docs
+spec:
+  type: mobile
+  lifecycle: production
+  owner: web
+  system: storefront
+  consumesApis: [orders, auth]
+---
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: ui-kit
+  title: UI kit
+  description: Shared components and design tokens
+  annotations:
+    github.com/project-slug: example/ui-kit
+  tags: [react]
+  links:
+    - url: https://example.com/docs/ui-kit
+      title: Documentation
+      type: docs
+spec:
+  type: library
+  lifecycle: production
+  owner: web
+  system: storefront
+---
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: legacy-promo
+  title: Legacy promo site
+spec:
+  type: website
+  lifecycle: deprecated
+  owner: web
+  system: storefront
+---
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: auth
+  title: Auth
+  description: Sign-in, tokens and single sign-on
+  labels:
+    tier: "1"
+  annotations:
+    github.com/project-slug: example/auth
+    pagerduty.com/service-id: DEMO-auth
+  tags: [go, oidc]
+  links:
+    - url: https://example.com/docs/auth
+      title: Documentation
+      type: docs
+    - url: https://example.com/runbooks/auth
+      title: Runbook
+      type: runbook
+spec:
+  type: service
+  lifecycle: production
+  owner: platform
+  system: identity
+  providesApis: [auth]
+  dependsOn: [resource:users-db, resource:cache]
+---
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: permissions
+  title: Permissions
+  description: Decides who can do what
+  labels:
+    tier: "2"
+  annotations:
+    github.com/project-slug: example/permissions
+    pagerduty.com/service-id: DEMO-permissions
+  tags: [go]
+  links:
+    - url: https://example.com/docs/permissions
+      title: Documentation
+      type: docs
+spec:
+  type: service
+  lifecycle: production
+  owner: platform
+  system: identity
+  consumesApis: [auth]
+---
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: event-pipeline
+  title: Event pipeline
+  description: Moves product events into the warehouse
+  labels:
+    tier: "2"
+  annotations:
+    github.com/project-slug: example/event-pipeline
+    pagerduty.com/service-id: DEMO-event-pipeline
+  tags: [python, kafka]
+  links:
+    - url: https://example.com/runbooks/event-pipeline
+      title: Runbook
+      type: runbook
+spec:
+  type: service
+  lifecycle: production
+  owner: data
+  system: data-platform
+  dependsOn: [resource:events, resource:warehouse]
+---
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: reports
+  title: Reports
+  description: Dashboards for business teams
+  annotations:
+    github.com/project-slug: example/reports
+  tags: [python]
+spec:
+  type: website
+  lifecycle: experimental
+  owner: data
+  system: data-platform
+  dependsOn: [resource:warehouse]
+---
+apiVersion: backstage.io/v1alpha1
+kind: API
+metadata:
+  name: payments
+  title: Payments
+  description: Create charges and refunds
+spec:
+  type: openapi
+  lifecycle: production
+  owner: payments
+  system: checkout
+  definition: |
+    openapi: 3.0.0
+    info: { title: Payments, version: 1.0.0 }
+    paths:
+      /charges:
+        get:
+          summary: List charges
+          responses: { "200": { description: OK } }
+        post:
+          summary: Create one of charges
+          responses: { "201": { description: Created } }
+---
+apiVersion: backstage.io/v1alpha1
+kind: API
+metadata:
+  name: orders
+  title: Orders
+  description: Place and track orders
+spec:
+  type: openapi
+  lifecycle: production
+  owner: payments
+  system: checkout
+  definition: |
+    openapi: 3.0.0
+    info: { title: Orders, version: 1.0.0 }
+    paths:
+      /orders:
+        get:
+          summary: List orders
+          responses: { "200": { description: OK } }
+        post:
+          summary: Create one of orders
+          responses: { "201": { description: Created } }
+---
+apiVersion: backstage.io/v1alpha1
+kind: API
+metadata:
+  name: auth
+  title: Auth
+  description: Issue and check tokens
+spec:
+  type: openapi
+  lifecycle: production
+  owner: platform
+  system: identity
+  definition: |
+    openapi: 3.0.0
+    info: { title: Auth, version: 1.0.0 }
+    paths:
+      /tokens:
+        get:
+          summary: List tokens
+          responses: { "200": { description: OK } }
+        post:
+          summary: Create one of tokens
+          responses: { "201": { description: Created } }
+---
+apiVersion: backstage.io/v1alpha1
+kind: Resource
+metadata:
+  name: payments-db
+  title: Payments DB
+  description: PostgreSQL 17
+spec:
+  type: database
+  owner: payments
+  system: checkout
+---
+apiVersion: backstage.io/v1alpha1
+kind: Resource
+metadata:
+  name: orders-db
+  title: Orders DB
+  description: PostgreSQL 17
+spec:
+  type: database
+  owner: payments
+  system: checkout
+---
+apiVersion: backstage.io/v1alpha1
+kind: Resource
+metadata:
+  name: users-db
+  title: Users DB
+  description: PostgreSQL 17
+spec:
+  type: database
+  owner: platform
+  system: identity
+---
+apiVersion: backstage.io/v1alpha1
+kind: Resource
+metadata:
+  name: cache
+  title: Shared cache
+  description: Redis cluster
+spec:
+  type: cache
+  owner: platform
+  system: identity
+---
+apiVersion: backstage.io/v1alpha1
+kind: Resource
+metadata:
+  name: events
+  title: Event bus
+  description: Kafka cluster
+spec:
+  type: queue
+  owner: data
+  system: data-platform
+---
+apiVersion: backstage.io/v1alpha1
+kind: Resource
+metadata:
+  name: warehouse
+  title: Warehouse
+  description: ClickHouse cluster
+spec:
+  type: database
+  owner: data
+  system: data-platform

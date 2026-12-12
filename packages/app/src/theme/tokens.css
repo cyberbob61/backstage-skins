@@ -1,0 +1,77 @@
+/* Design tokens. px-* variables are ours, --bui-* feed Backstage UI components. */
+body {
+  --px-font: 'Inter Variable', system-ui, sans-serif;
+  --px-radius: 10px;
+  --px-sidebar: 244px;
+}
+body, body[data-theme-mode='light'] {
+  --px-bg: #f6f7f9;
+  --px-surface: #ffffff;
+  --px-surface-2: #f0f2f5;
+  --px-hover: #f4f5f8;
+  --px-border: #e4e7ec;
+  --px-border-strong: #d0d5dd;
+  --px-text: #14171f;
+  --px-text-2: #525c6f;
+  --px-text-3: #667085;
+  --px-accent: #1f5eff;
+  --px-accent-soft: #eaf0ff;
+  --px-solid: #14171f;
+  --px-solid-text: #ffffff;
+  --px-solid-hover: #2b3040;
+  --px-green: #12805c; --px-green-soft: #e3f6ee;
+  --px-amber: #9a5b00; --px-amber-soft: #fdf1da;
+  --px-red: #c22f2f; --px-red-soft: #fdeaea;
+  --px-blue: #1f5eff; --px-blue-soft: #eaf0ff;
+  --px-violet: #7446d8; --px-violet-soft: #f1ebfd;
+  --px-teal: #0b7a86; --px-teal-soft: #e0f4f6;
+  --px-shadow: 0 1px 2px rgb(16 24 40 / 5%);
+}
+body[data-theme-mode='dark'] {
+  --px-bg: #0d0f13;
+  --px-surface: #15181e;
+  --px-surface-2: #20242c;
+  --px-hover: #1b1f26;
+  --px-border: #262b34;
+  --px-border-strong: #373e4a;
+  --px-text: #edeff3;
+  --px-text-2: #a9b1c0;
+  --px-text-3: #8b94a5;
+  --px-accent: #7ba4ff;
+  --px-accent-soft: #1a2540;
+  --px-solid: #edeff3;
+  --px-solid-text: #14171f;
+  --px-solid-hover: #d3d7df;
+  --px-green: #4fd1a1; --px-green-soft: #12291f;
+  --px-amber: #f0b454; --px-amber-soft: #2d2311;
+  --px-red: #ff8585; --px-red-soft: #331a1b;
+  --px-blue: #7ba4ff; --px-blue-soft: #1a2540;
+  --px-violet: #b79bff; --px-violet-soft: #251d3b;
+  --px-teal: #5cc9d4; --px-teal-soft: #10282b;
+  --px-shadow: none;
+}
+body[data-theme-mode='light'], body[data-theme-mode='dark'] {
+  --bui-font-regular: var(--px-font);
+  --bui-bg-app: var(--px-bg);
+  --bui-bg-neutral-1: var(--px-surface);
+  --bui-bg-neutral-1-hover: var(--px-hover);
+  --bui-bg-neutral-2: var(--px-surface-2);
+  --bui-bg-neutral-2-hover: var(--px-hover);
+  --bui-bg-neutral-3: var(--px-surface);
+  --bui-bg-neutral-4: var(--px-surface-2);
+  --bui-bg-solid: var(--px-solid);
+  --bui-bg-solid-hover: var(--px-solid-hover);
+  --bui-bg-solid-pressed: var(--px-solid-hover);
+  --bui-fg-solid: var(--px-solid-text);
+  --bui-accent-bg: var(--px-solid);
+  --bui-accent-bg-hover: var(--px-solid-hover);
+  --bui-accent-fg: var(--px-solid-text);
+  --bui-fg-primary: var(--px-text);
+  --bui-fg-secondary: var(--px-text-2);
+  --bui-border-1: var(--px-border);
+  --bui-border-2: var(--px-border-strong);
+  background: var(--px-bg);
+  color: var(--px-text);
+  font-family: var(--px-font);
+  -webkit-font-smoothing: antialiased;
+}

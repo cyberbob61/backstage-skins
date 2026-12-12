@@ -1,0 +1,13 @@
+# Dev mode inside the portal-dev container: UI http://localhost:3000, API http://localhost:7017
+app:
+  baseUrl: http://localhost:3000
+  listen:
+    host: 0.0.0.0
+    port: 3000
+backend:
+  baseUrl: http://localhost:7017
+  listen:
+    host: 0.0.0.0
+    port: 7017
+  cors:
+    origin: http://localhost:3000
