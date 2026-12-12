@@ -12,9 +12,11 @@ catalog:
     - type: file
       target: ./examples/entities.yaml
     - type: file
-      target: ./examples/template/template.yaml
+      target: ./templates/catalog-info.yaml
       rules:
-        - allow: [Template]
+        - allow: [Location, Template]
+    - type: file
+      target: ./templates/infrastructure/catalog/*/*.yaml
     - type: file
       target: ./examples/org.yaml
       rules:

@@ -41,7 +41,9 @@ Also a module from backstage-modules, `plugins/resizable-tables`, added the same
 
 ## Create page
 
-Also from backstage-modules, `plugins/create-page`. Its colors come from the `--cp-*` block in `theme/tokens.css`, sizes and tabs of a skin are at the end of its `skin.css`. `enableBackstageUi` in `app-config.yaml` gives the template forms bordered inputs.
+Also from backstage-modules, `plugins/create-page`. Its colors come from the `--cp-*` block in `theme/tokens.css`, sizes and tabs of a skin are at the end of its `skin.css`. `enableBackstageUi` in `app-config.yaml` gives the template forms bordered inputs, `groups` splits the templates into sections by `spec.type`.
+
+The templates live in https://github.com/cyberbob61/backstage-templates. The image has a pinned copy in `templates/`, `preview-config.yaml` registers it. Change them there, push, then update the commit in the last `ADD` line of `Dockerfile`.
 
 ## Module manager
 

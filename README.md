@@ -48,6 +48,8 @@ Drag the line between two headings to change the column width. Point at a table 
 
 Template cards with your last run, a list of runs with Run again, a panel that says what a template will do, and a compact reference of actions and extensions. The module is [create-page](https://github.com/cyberbob61/backstage-modules/tree/main/plugins/create-page).
 
+The templates come from [backstage-templates](https://github.com/cyberbob61/backstage-templates): a new service, a Kubernetes namespace, an application, a preview environment, an S3 bucket, a PostgreSQL database, an SQS queue and a removal. Here they only show the files they make. Its README explains how to connect a real infrastructure repository.
+
 ## Modules
 
 Settings has a Modules tab that lists the installed plugins and modules and switches them on and off in your browser. It comes from [module-manager](https://github.com/cyberbob61/backstage-modules/tree/main/plugins/module-manager). If a page stops working, open the portal with `?enable-all-modules`.

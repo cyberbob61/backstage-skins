@@ -8,10 +8,10 @@ RUN npx -y @backstage/create-app@0.9.4
 WORKDIR /w/example-app
 COPY packages/app/package.json packages/app/package.json
 # Modules come from their own repository, pinned to a commit.
-ADD https://github.com/cyberbob61/backstage-modules.git#2aea7507629abc90463d6f2b48d3e964db3be1d2:plugins/dependency-graph plugins/dependency-graph
-ADD https://github.com/cyberbob61/backstage-modules.git#2aea7507629abc90463d6f2b48d3e964db3be1d2:plugins/resizable-tables plugins/resizable-tables
-ADD https://github.com/cyberbob61/backstage-modules.git#2aea7507629abc90463d6f2b48d3e964db3be1d2:plugins/module-manager plugins/module-manager
-ADD https://github.com/cyberbob61/backstage-modules.git#2aea7507629abc90463d6f2b48d3e964db3be1d2:plugins/create-page plugins/create-page
+ADD https://github.com/cyberbob61/backstage-modules.git#b7aa7a70a33425af933494d45e7f366beac67d64:plugins/dependency-graph plugins/dependency-graph
+ADD https://github.com/cyberbob61/backstage-modules.git#b7aa7a70a33425af933494d45e7f366beac67d64:plugins/resizable-tables plugins/resizable-tables
+ADD https://github.com/cyberbob61/backstage-modules.git#b7aa7a70a33425af933494d45e7f366beac67d64:plugins/module-manager plugins/module-manager
+ADD https://github.com/cyberbob61/backstage-modules.git#b7aa7a70a33425af933494d45e7f366beac67d64:plugins/create-page plugins/create-page
 RUN yarn install
 RUN rm -rf packages/app/src examples
 COPY packages/app/src packages/app/src
@@ -32,4 +32,6 @@ ENV NODE_ENV=production COREPACK_ENABLE_DOWNLOAD_PROMPT=0
 COPY --from=build --chown=node:node /out/ ./
 RUN yarn workspaces focus --all --production && rm -rf "$(yarn cache clean)"
 COPY --from=build --chown=node:node /bundle/ ./
+# Templates for the Create page, also pinned.
+ADD --chown=node:node https://github.com/cyberbob61/backstage-templates.git#b94d42b77c75d6a72d1a05264c3216ebf820e14c templates
 CMD ["node", "packages/backend", "--config", "app-config.yaml", "--config", "app-config.production.yaml"]

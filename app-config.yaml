@@ -19,6 +19,13 @@ app:
     - sub-page:scaffolder/templates:
         config:
           enableBackstageUi: true
+          groups:
+            - title: Services
+              filter: { spec.type: service }
+            - title: Kubernetes
+              filter: { spec.type: { $in: [kubernetes, environment] } }
+            - title: AWS
+              filter: { spec.type: aws }
 
     # Entity page: our cards first, the plain tables they replace are off.
     - entity-card:catalog/readiness
