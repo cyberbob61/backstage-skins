@@ -37,7 +37,7 @@ It lives in https://github.com/cyberbob61/backstage-modules, with its own CLAUDE
 
 ## Skins
 
-The rules above describe the default light and dark look. Each extra skin is a Backstage theme that may also change the page frame.
+The rules above describe the default pair: Paper (theme id `light`) and Ink (theme id `dark`). Keep these ids, see the traps below. Each extra skin is a Backstage theme that may also change the page frame.
 
 - `skins/index.ts` lists them: id, title, frame, font, radius, colors. Both the `--px-*` variables and Material UI read the colors from there.
 - `frame` picks the layout: `boards` (sidebar, top bar, own home), `status` (menu and tables, own home), `retro` (menu with collapsible groups and colored icons), `desktop` (window, taskbar, start menu; only Crystal desktop). `Shell.tsx` and `modules/home/Home.tsx` switch on it.

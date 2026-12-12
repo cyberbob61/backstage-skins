@@ -1,19 +1,21 @@
 # Backstage with a redesigned UI
 
-A custom interface for [Backstage](https://backstage.io) 1.57.4: its own navigation, an overview dashboard, a new catalog, readiness scorecards, light and dark themes, and six more skins.
+A custom interface for [Backstage](https://backstage.io) 1.57.4: its own navigation, an overview dashboard, a new catalog, readiness scorecards, and eight skins to switch between.
 
 ![Overview](docs/overview-light.png)
 
-| Dark theme | Catalog | Component page |
+| Ink, the dark skin | Catalog | Component page |
 |---|---|---|
-| ![Dark](docs/overview-dark.png) | ![Catalog](docs/catalog.png) | ![Component](docs/component.png) |
+| ![Ink](docs/overview-dark.png) | ![Catalog](docs/catalog.png) | ![Component](docs/component.png) |
 
 ## Skins
 
-Pick one with the palette icon or in Settings. It switches at once, and your browser remembers the choice.
+Pick one with the palette icon or in Settings. It switches at once, and your browser remembers the choice. Until you pick one, the portal uses Paper or Ink to match your system.
 
 | Skin | Look | Overview | Catalog |
 |---|---|---|---|
+| Paper | Default light skin: white panels, thin lines, black buttons | ![Paper](docs/overview-light.png) | ![Paper catalog](docs/catalog.png) |
+| Ink | Default dark skin, the pair of Paper | ![Ink](docs/overview-dark.png) | |
 | Boards | Dark monitoring dashboard: gauge, bars, a grid of checks, filter by owner | ![Boards](docs/skins/boards-home.png) | ![Boards catalog](docs/skins/boards-catalog.png) |
 | Status | Classic status page: dense tables where the cell color is the message | ![Status](docs/skins/status-home.png) | ![Status catalog](docs/skins/status-catalog.png) |
 | Meadow | Early 2000s: bright blue menu with boxed groups, beige controls, segmented bars | ![Meadow](docs/skins/meadow-home.png) | ![Meadow catalog](docs/skins/meadow-catalog.png) |

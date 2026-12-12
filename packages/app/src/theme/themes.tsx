@@ -116,7 +116,7 @@ const lightTheme = ThemeBlueprint.make({
   params: {
     theme: {
       id: 'light',
-      title: 'Light',
+      title: 'Paper',
       variant: 'light',
       icon: <LightIcon />,
       Provider: ({ children }) => (
@@ -131,7 +131,7 @@ const darkTheme = ThemeBlueprint.make({
   params: {
     theme: {
       id: 'dark',
-      title: 'Dark',
+      title: 'Ink',
       variant: 'dark',
       icon: <DarkIcon />,
       Provider: ({ children }) => (
