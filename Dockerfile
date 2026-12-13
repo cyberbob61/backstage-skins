@@ -8,11 +8,11 @@ RUN npx -y @backstage/create-app@0.9.4
 WORKDIR /w/example-app
 COPY packages/app/package.json packages/app/package.json
 # Modules come from their own repository, pinned to a commit.
-ADD https://github.com/cyberbob61/backstage-modules.git#33c765190896df2d8abee9323ac84da670d507a3:plugins/dependency-graph plugins/dependency-graph
-ADD https://github.com/cyberbob61/backstage-modules.git#33c765190896df2d8abee9323ac84da670d507a3:plugins/resizable-tables plugins/resizable-tables
-ADD https://github.com/cyberbob61/backstage-modules.git#33c765190896df2d8abee9323ac84da670d507a3:plugins/module-manager plugins/module-manager
-ADD https://github.com/cyberbob61/backstage-modules.git#33c765190896df2d8abee9323ac84da670d507a3:plugins/create-page plugins/create-page
-ADD https://github.com/cyberbob61/backstage-modules.git#33c765190896df2d8abee9323ac84da670d507a3:plugins/template-icons plugins/template-icons
+ADD https://github.com/cyberbob61/backstage-modules.git#ab94347272f294058018d62487e6f66be9eca40c:plugins/dependency-graph plugins/dependency-graph
+ADD https://github.com/cyberbob61/backstage-modules.git#ab94347272f294058018d62487e6f66be9eca40c:plugins/resizable-tables plugins/resizable-tables
+ADD https://github.com/cyberbob61/backstage-modules.git#ab94347272f294058018d62487e6f66be9eca40c:plugins/module-manager plugins/module-manager
+ADD https://github.com/cyberbob61/backstage-modules.git#ab94347272f294058018d62487e6f66be9eca40c:plugins/create-page plugins/create-page
+ADD https://github.com/cyberbob61/backstage-modules.git#ab94347272f294058018d62487e6f66be9eca40c:plugins/template-icons plugins/template-icons
 RUN yarn install
 RUN rm -rf packages/app/src examples
 COPY packages/app/src packages/app/src
