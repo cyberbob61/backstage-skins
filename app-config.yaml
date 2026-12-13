@@ -24,6 +24,8 @@ app:
               filter: { $all: [{ spec.type: service }, { $not: { metadata.tags: { $contains: aws-app } } }] }
             - title: Kubernetes
               filter: { spec.type: { $in: [kubernetes, environment] } }
+            - title: Change what is running
+              filter: { spec.type: change }
             - title: AWS
               filter: { spec.type: { $in: [aws, resource] } }
             - title: AWS environments

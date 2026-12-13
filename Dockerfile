@@ -8,11 +8,11 @@ RUN npx -y @backstage/create-app@0.9.4
 WORKDIR /w/example-app
 COPY packages/app/package.json packages/app/package.json
 # Modules come from their own repository, pinned to a commit.
-ADD https://github.com/cyberbob61/backstage-modules.git#ab94347272f294058018d62487e6f66be9eca40c:plugins/dependency-graph plugins/dependency-graph
-ADD https://github.com/cyberbob61/backstage-modules.git#ab94347272f294058018d62487e6f66be9eca40c:plugins/resizable-tables plugins/resizable-tables
-ADD https://github.com/cyberbob61/backstage-modules.git#ab94347272f294058018d62487e6f66be9eca40c:plugins/module-manager plugins/module-manager
-ADD https://github.com/cyberbob61/backstage-modules.git#ab94347272f294058018d62487e6f66be9eca40c:plugins/create-page plugins/create-page
-ADD https://github.com/cyberbob61/backstage-modules.git#ab94347272f294058018d62487e6f66be9eca40c:plugins/template-icons plugins/template-icons
+ADD https://github.com/cyberbob61/backstage-modules.git#9d07372117de1b57a70f0f181c4c2eac5047eb4c:plugins/dependency-graph plugins/dependency-graph
+ADD https://github.com/cyberbob61/backstage-modules.git#9d07372117de1b57a70f0f181c4c2eac5047eb4c:plugins/resizable-tables plugins/resizable-tables
+ADD https://github.com/cyberbob61/backstage-modules.git#9d07372117de1b57a70f0f181c4c2eac5047eb4c:plugins/module-manager plugins/module-manager
+ADD https://github.com/cyberbob61/backstage-modules.git#9d07372117de1b57a70f0f181c4c2eac5047eb4c:plugins/create-page plugins/create-page
+ADD https://github.com/cyberbob61/backstage-modules.git#9d07372117de1b57a70f0f181c4c2eac5047eb4c:plugins/template-icons plugins/template-icons
 RUN yarn install
 RUN rm -rf packages/app/src examples
 COPY packages/app/src packages/app/src
@@ -34,5 +34,5 @@ COPY --from=build --chown=node:node /out/ ./
 RUN yarn workspaces focus --all --production && rm -rf "$(yarn cache clean)"
 COPY --from=build --chown=node:node /bundle/ ./
 # Templates for the Create page, also pinned.
-ADD --chown=node:node https://github.com/cyberbob61/backstage-templates.git#13fcad52ee56820176808a95336b2e372d6ce30c templates
+ADD --chown=node:node https://github.com/cyberbob61/backstage-templates.git#d17639857cf3f6e715e71530d67eb98fc326ec6e templates
 CMD ["node", "packages/backend", "--config", "app-config.yaml", "--config", "app-config.production.yaml"]
