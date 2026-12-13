@@ -21,11 +21,15 @@ app:
           enableBackstageUi: true
           groups:
             - title: Services
-              filter: { spec.type: service }
+              filter: { $all: [{ spec.type: service }, { $not: { metadata.tags: { $contains: aws-app } } }] }
             - title: Kubernetes
               filter: { spec.type: { $in: [kubernetes, environment] } }
             - title: AWS
-              filter: { spec.type: aws }
+              filter: { spec.type: { $in: [aws, resource] } }
+            - title: AWS environments
+              filter: { spec.type: { $in: [aws-environment-provider, aws-environment] } }
+            - title: AWS example applications
+              filter: { metadata.tags: { $contains: aws-app } }
 
     # Entity page: our cards first, the plain tables they replace are off.
     - entity-card:catalog/readiness
